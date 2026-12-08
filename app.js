@@ -57,6 +57,23 @@ if (S.about.show) sections.push({
   </div></section>`,
 });
 
+if (S.philosophy && S.philosophy.show) sections.push({
+  id: "philosophy", menu: S.philosophy.title,
+  html: `<section class="block" id="philosophy"><div class="wrap">
+    ${head("💡", S.philosophy.title)}
+    <h3 class="ph-headline reveal">${esc(S.philosophy.headline)}</h3>
+    <p class="quote reveal">${esc(S.philosophy.quote)}</p>
+    <div class="ph-board reveal">
+      <div class="ph-center">${S.logo ? `<img src="${esc(S.logo)}" alt="">` : "🌱"}<b>${esc(S.philosophy.center)}</b></div>
+      ${S.philosophy.items.map((it) => `<div class="ph-card" style="--c:${esc(it.color)}">
+        <h4>${esc(it.name)}</h4>
+        <div class="ph-keys">${it.keywords.map((k) => `<span>${esc(k)}</span>`).join("")}</div>
+        <div class="ph-aim"><b>${esc(it.aim)}</b><small>${esc(it.sub)}</small></div>
+      </div>`).join("")}
+    </div>
+  </div></section>`,
+});
+
 if (S.classes && S.classes.show) sections.push({
   id: "classes", menu: S.classes.title,
   html: `<section class="block" id="classes"><div class="wrap">
