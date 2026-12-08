@@ -34,10 +34,12 @@ header {
 }
 header:not(.solid) { background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.25) 70%, rgba(0,0,0,0) 100%); }
 header.solid { background: rgba(255,253,248,.95); box-shadow: 0 2px 16px rgba(0,0,0,.06); backdrop-filter: blur(6px); }
-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+header .wrap { max-width: 1440px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand-logo { flex: none; display: block; padding: 5px 9px; border-radius: 12px; background: #fff; font-size: 24px; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
-.brand-logo img { height: 40px; width: auto; display: block; }
+.brand-logo { flex: none; display: block; font-size: 24px; line-height: 1; }
+.brand-logo img { height: 44px; width: auto; display: block; transition: filter .3s; }
+/* 큰 사진 위에서는 로고를 흰색으로, 스크롤해서 메뉴 바탕이 밝아지면 원래 검은색으로 */
+header:not(.solid) .brand-logo img { filter: invert(1) drop-shadow(0 1px 4px rgba(0,0,0,.4)); }
 .brand-name { line-height: 1.2; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.35); transition: color .3s; }
 .brand-name small { display: block; font-size: 12px; opacity: .9; }
 .brand-name b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 21px; }
@@ -267,8 +269,7 @@ footer b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; co
   .ph-card, .ph-card:nth-of-type(odd) { padding: 26px 24px; min-height: 0; text-align: left; border-radius: 26px; }
   .ph-card:nth-of-type(odd) .ph-keys { justify-content: flex-start; }
   .ph-keys span { font-size: 16px; }
-  .brand-logo { padding: 4px 7px; }
-  .brand-logo img { height: 32px; }
+  .brand-logo img { height: 36px; }
   .brand-name b { font-size: 17px; }
   .cu-n2, .cu-n3 { grid-template-columns: 1fr; gap: 16px; }
   .cu-chars { height: 120px; }
