@@ -81,6 +81,7 @@ const SITE = {
         characters: ["images/char-seulgi-boy.jpg", "images/char-seulgi-girl.jpg"], characterName: "슬기",
         list: [ { name: "슬기1반", teachers: "2명", kids: "14명" }, { name: "슬기2반", teachers: "2명", kids: "14명" } ] },
       { age: "만 3세", icon: "🌼", text: "상상하고 표현하며 친구와 어울려요",
+        characters: ["images/char-changui-boy.jpg", "images/char-changui-girl.jpg"], characterName: "창의",
         list: [ { name: "창의1반", teachers: "1명", kids: "15명" }, { name: "창의2반", teachers: "1명", kids: "15명" } ] },
       { age: "만 4세", icon: "🌳", text: "약속을 지키고 서로 배려해요",
         list: [ { name: "바른1반", teachers: "1명", kids: "20명" }, { name: "바른2반", teachers: "1명", kids: "20명" } ] },

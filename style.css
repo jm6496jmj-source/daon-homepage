@@ -105,8 +105,8 @@ section.block:nth-of-type(even) { background: var(--bg-alt); }
 .cls-head b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; color: var(--main); }
 .cls-head p { font-size: 14.5px; color: var(--text-soft); line-height: 1.5; }
 .cls-list { display: grid; gap: 8px; }
-.cls-chars { position: relative; display: flex; justify-content: center; gap: 4px; margin: -6px -6px 14px; padding: 10px 0 6px; border-radius: 18px; background: #fff; }
-.cls-chars img { width: 46%; max-width: 150px; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; transition: transform .3s; }
+.cls-chars { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 18px; margin: -6px -6px 14px; padding: 10px 0 6px; border-radius: 18px; background: #fff; }
+.cls-chars img { height: 140px; width: auto; max-width: 47%; object-fit: contain; mix-blend-mode: multiply; transition: transform .3s; }
 .cls-group:hover .cls-chars img:first-child { transform: rotate(-4deg) translateY(-4px); }
 .cls-group:hover .cls-chars img:last-child { transform: rotate(4deg) translateY(-4px); }
 .cls-char-name { display: inline-block; vertical-align: 3px; margin-left: 8px; background: var(--main-soft); color: var(--main); font-family: "Jua", sans-serif; font-size: 15px; padding: 3px 14px; border-radius: 99px; }
