@@ -74,6 +74,23 @@ if (S.philosophy && S.philosophy.show) sections.push({
   </div></section>`,
 });
 
+if (S.curriculum && S.curriculum.show) sections.push({
+  id: "curriculum", menu: S.curriculum.title,
+  html: `<section class="block" id="curriculum"><div class="wrap">
+    ${head("📚", S.curriculum.title)}
+    <h3 class="ph-headline reveal">${esc(S.curriculum.headline)}</h3>
+    <p class="edu-text reveal">${esc(S.curriculum.text)}</p>
+    ${S.curriculum.groups.map((g) => `<div class="cu-group reveal" style="--g:${esc(g.color)}">
+      <div class="cu-label"><span class="cu-label-icon">${esc(g.icon)}</span><b>${esc(g.name)}</b><small>${esc(g.sub)}</small></div>
+      <div class="cu-cards cu-n${g.items.length}">${g.items.map((it) => `<div class="cu-card" style="--c:${esc(it.color)};--c-soft:${esc(it.soft)}">
+        <div class="cu-chars">${(it.chars || []).map((c) => `<img src="${esc(c)}" alt="">`).join("")}</div>
+        <span class="cu-age">${esc(it.age)}</span>
+        <p>${esc(it.text)}</p>
+      </div>`).join("")}</div>
+    </div>`).join("")}
+  </div></section>`,
+});
+
 if (S.classes && S.classes.show) sections.push({
   id: "classes", menu: S.classes.title,
   html: `<section class="block" id="classes"><div class="wrap">
@@ -167,7 +184,7 @@ if (S.location.show) {
 
 /* ---------- 화면에 그리기 ---------- */
 document.getElementById("main").innerHTML = sections.map((s) => s.html).join("");
-document.getElementById("navList").innerHTML = sections.map((s) => `<li><a href="#${s.id}">${esc(s.menu)}</a></li>`).join("");
+document.getElementById("navList").innerHTML = sections.filter((s) => s.id !== "top").map((s) => `<li><a href="#${s.id}">${esc(s.menu)}</a></li>`).join("");
 
 document.title = S.name;
 document.querySelector('meta[name="description"]').content = S.description;

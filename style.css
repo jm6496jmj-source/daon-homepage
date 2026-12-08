@@ -36,8 +36,8 @@ header:not(.solid) { background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba
 header.solid { background: rgba(255,253,248,.95); box-shadow: 0 2px 16px rgba(0,0,0,.06); backdrop-filter: blur(6px); }
 header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand-logo { width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 24px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
-.brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+.brand-logo { flex: none; display: block; padding: 5px 9px; border-radius: 12px; background: #fff; font-size: 24px; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.brand-logo img { height: 40px; width: auto; display: block; }
 .brand-name { line-height: 1.2; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.35); transition: color .3s; }
 .brand-name small { display: block; font-size: 12px; opacity: .9; }
 .brand-name b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 21px; }
@@ -118,8 +118,24 @@ section.block:nth-of-type(even) { background: var(--bg-alt); }
 .ph-aim b { display: block; font-family: "Jua", sans-serif; font-weight: 400; font-size: clamp(21px, 2.3vw, 26px); }
 .ph-aim small { display: block; font-size: 17px; opacity: .95; margin-top: 2px; }
 .ph-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; width: 220px; height: 220px; border-radius: 50%; background: #fff; border: 10px solid var(--bg); box-shadow: 0 8px 26px rgba(0,0,0,.12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 54px; }
-.ph-center img { width: 104px; height: auto; }
+.ph-center img { width: 130px; height: auto; }
 .ph-center b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 26px; color: var(--text); }
+
+/* 보육과정 */
+.cu-group { margin-top: 44px; }
+.cu-label { display: inline-flex; align-items: center; gap: 10px; background: var(--g); color: #fff; padding: 10px 26px 10px 12px; border-radius: 99px; box-shadow: 0 5px 0 rgba(0,0,0,.08); margin-bottom: 22px; }
+.cu-label-icon { width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 24px; }
+.cu-label b { font-family: "Jua", sans-serif; font-weight: 400; font-size: clamp(22px, 2.6vw, 28px); }
+.cu-label small { font-size: 17px; font-weight: 700; opacity: .95; }
+.cu-cards { display: grid; gap: 22px; }
+.cu-n2 { grid-template-columns: repeat(2, 1fr); }
+.cu-n3 { grid-template-columns: repeat(3, 1fr); }
+.cu-card { position: relative; background: var(--c-soft); border: 3px dashed var(--c); border-radius: 30px; padding: 20px 26px 28px; text-align: center; transition: transform .2s; }
+.cu-card:hover { transform: translateY(-5px) rotate(-.5deg); }
+.cu-chars { display: flex; justify-content: center; align-items: flex-end; gap: 10px; height: 150px; }
+.cu-chars img { height: 100%; width: auto; mix-blend-mode: multiply; }
+.cu-age { display: inline-block; margin-top: 14px; background: var(--c); color: #fff; font-family: "Jua", sans-serif; font-size: 26px; padding: 6px 26px; border-radius: 99px; box-shadow: 0 4px 0 rgba(0,0,0,.1); }
+.cu-card p { margin-top: 16px; font-family: "Jua", sans-serif; font-size: clamp(19px, 1.9vw, 22px); line-height: 1.5; color: var(--text); word-break: keep-all; }
 
 /* 반 소개 */
 .classes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -219,10 +235,10 @@ footer b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; co
 .f-links a:hover { background: #4a443d; }
 .copy { margin-top: 10px; opacity: .6; font-size: 13px; }
 
-@media (max-width: 1080px) and (min-width: 861px) { .classes { grid-template-columns: repeat(2, 1fr); } .routine2 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 1080px) and (min-width: 861px) { .classes { grid-template-columns: repeat(2, 1fr); } .routine2 { grid-template-columns: repeat(3, 1fr); } .cu-n3 { grid-template-columns: repeat(2, 1fr); } }
 
 /* 메뉴가 많아 한 줄에 안 들어가는 화면에서는 ☰ 단추로 */
-@media (max-width: 1340px) {
+@media (max-width: 1500px) {
   .menu-btn { display: block; }
   nav { position: fixed; top: 72px; left: 0; right: 0; background: var(--bg); box-shadow: 0 10px 20px rgba(0,0,0,.08); display: none; }
   nav.open { display: block; }
@@ -246,11 +262,19 @@ footer b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; co
   .classes { grid-template-columns: 1fr; gap: 16px; }
   .ph-board { grid-template-columns: 1fr; gap: 16px; }
   .ph-center { position: static; transform: none; margin: 0 auto 6px; width: 170px; height: 170px; border-width: 0; }
-  .ph-center img { width: 80px; }
+  .ph-center img { width: 104px; }
   .ph-center b { font-size: 21px; }
   .ph-card, .ph-card:nth-of-type(odd) { padding: 26px 24px; min-height: 0; text-align: left; border-radius: 26px; }
   .ph-card:nth-of-type(odd) .ph-keys { justify-content: flex-start; }
   .ph-keys span { font-size: 16px; }
+  .brand-logo { padding: 4px 7px; }
+  .brand-logo img { height: 32px; }
+  .brand-name b { font-size: 17px; }
+  .cu-n2, .cu-n3 { grid-template-columns: 1fr; gap: 16px; }
+  .cu-chars { height: 120px; }
+  .cu-age { font-size: 22px; }
+  .cu-label { padding: 8px 20px 8px 10px; }
+  .cu-label small { font-size: 15px; }
   .routine2 { grid-template-columns: 1fr 1fr; gap: 14px; }
   .rt { padding: 14px 12px 18px; }
   .rt-time { font-size: 19px; padding: 3px 12px; }

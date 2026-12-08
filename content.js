@@ -17,7 +17,7 @@ const SITE = {
   /* ---------- 기본 정보 ---------- */
   name: "더헤리티지다온어린이집",                 // 어린이집 이름 (맨 위 왼쪽, 브라우저 탭 제목)
   subName: "광명시립 · 국공립",                    // 이름 위 작은 글자 (없으면 "" 로 비워두기)
-  logo: "images/logo.png",              // 로고 그림, 없으면 "" → 🌱 표시
+  logo: "images/logo-full.png",         // 로고 그림, 없으면 "" → 🌱 표시
   phone: "02-6294-7070",
   address: "경기도 광명시 시청로 70 (철산동)",
   description: "만 0세부터 5세까지, 아이의 하루가 행복한 추억이 되는 곳. 광명시립 더헤리티지다온어린이집입니다.", // 카톡·검색에 보이는 소개
@@ -81,6 +81,32 @@ const SITE = {
       { name: "모아돋움다리", color: "#4f9e9e", keywords: ["신뢰감"], aim: "작은 세상을 경험하는 아이", sub: "기질(적응)" },
       { name: "STEAM", color: "#e8ad1c", keywords: ["창의", "배려", "소통", "협업"], aim: "질문하는 아이들", sub: "팅커링(탐색) · 메이킹(문제 해결)" },
       { name: "모아한울", color: "#5e9a5e", keywords: ["자기존중", "타자존중", "공동체 의식"], aim: "가치를 아는 아이들", sub: "한울향 · 한울숲 · 한울타리" },
+    ],
+  },
+
+  /* ---------- 보육과정 ---------- */
+  curriculum: {
+    show: true,
+    title: "보육과정",
+    headline: "국가수준의 표준보육과정과 누리과정에 근거해\n영유아의 전인적 발달과 행복을 추구해요",
+    text: "시립 더헤리티지다온어린이집은 모아맘보육재단과 함께, 영유아의 발달에 알맞은 질 높은 모아맘 중점 프로그램으로 더 행복한 어린이집 생활을 만들어 갑니다.",
+    groups: [
+      { name: "표준보육과정", sub: "만 0 ~ 2세", icon: "🍼", color: "#f06595",
+        items: [
+          { age: "만 0~1세", color: "#f06595", soft: "#ffe3ec", chars: ["images/char-dajeong-girl.jpg", "images/char-yeppeun-boy.jpg"],
+            text: "안정적 애착 형성 및 감각 운동 증진을 위한 자발적 탐색놀이" },
+          { age: "만 2세", color: "#e09f00", soft: "#fff8d6", chars: ["images/char-seulgi-boy.jpg"],
+            text: "애착 발달 및 자율성 증진을 위한 주도적 놀이" },
+        ] },
+      { name: "2019 개정 누리과정", sub: "만 3 ~ 5세", icon: "🎒", color: "#4c8ee8",
+        items: [
+          { age: "만 3세", color: "#40c057", soft: "#e6f8e9", chars: ["images/char-changui-girl.jpg"],
+            text: "정서적 안정감 및 기초적 사고력 증진 놀이" },
+          { age: "만 4세", color: "#339af0", soft: "#e3f0ff", chars: ["images/char-bareun-boy.jpg"],
+            text: "사회적 친밀감 및 창의적 표현력 증진 놀이" },
+          { age: "만 5세", color: "#9775fa", soft: "#f0ebff", chars: ["images/char-jihye-girl.jpg"],
+            text: "논리적 사고력 증진을 위한 놀이 및 초등연계를 위한 통합" },
+        ] },
     ],
   },
 
