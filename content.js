@@ -87,6 +87,7 @@ const SITE = {
         characters: ["images/char-bareun-boy.jpg", "images/char-bareun-girl.jpg"], characterName: "바른이",
         list: [ { name: "바른1반", teachers: "1명", kids: "20명" }, { name: "바른2반", teachers: "1명", kids: "20명" } ] },
       { age: "만 5세", icon: "⭐", text: "생각을 나누고 초등학교를 준비해요",
+        characters: ["images/char-jihye-boy.jpg", "images/char-jihye-girl.jpg"], characterName: "지혜",
         list: [ { name: "지혜1반", teachers: "1명", kids: "20명" }, { name: "지혜2반", teachers: "1명", kids: "20명" } ] },
     ],
   },
