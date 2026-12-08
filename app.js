@@ -319,3 +319,26 @@ document.querySelectorAll(".song").forEach((box) => {
   audio.addEventListener("timeupdate", () => { if (audio.duration) bar.style.width = (audio.currentTime / audio.duration * 100) + "%"; });
   box.querySelector(".song-bar").addEventListener("click", (e) => { const r = e.currentTarget.getBoundingClientRect(); if (audio.duration) audio.currentTime = audio.duration * (e.clientX - r.left) / r.width; });
 });
+
+/* ---------- 배경 음악 ---------- */
+if (S.bgm && S.bgm.show && S.bgm.file) {
+  const bgm = new Audio(S.bgm.file);
+  bgm.loop = true; bgm.volume = S.bgm.volume ?? 0.3;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "bgm-btn";
+  document.body.appendChild(btn);
+  let wantOn = true;
+  try { wantOn = localStorage.getItem("bgm") !== "off"; } catch (e) {}
+  const show = () => { const on = !bgm.paused; btn.classList.toggle("on", on); btn.textContent = on ? "🎵" : "🔇"; btn.setAttribute("aria-label", on ? "배경 음악 끄기" : "배경 음악 켜기"); btn.title = btn.getAttribute("aria-label"); };
+  bgm.addEventListener("play", show); bgm.addEventListener("pause", show); show();
+  const start = () => { if (wantOn && bgm.paused) bgm.play().catch(() => {}); };
+  const firstTouch = (e) => { if (e.target.closest && e.target.closest(".bgm-btn")) return; start(); ["pointerdown", "keydown", "touchstart"].forEach((t) => document.removeEventListener(t, firstTouch)); };
+  ["pointerdown", "keydown", "touchstart"].forEach((t) => document.addEventListener(t, firstTouch));
+  if (wantOn) bgm.play().catch(() => {});
+  btn.addEventListener("click", () => {
+    wantOn = bgm.paused;
+    if (wantOn) bgm.play().catch(() => {}); else bgm.pause();
+    try { localStorage.setItem("bgm", wantOn ? "on" : "off"); } catch (e) {}
+  });
+  document.querySelectorAll(".song audio").forEach((a) => a.addEventListener("play", () => bgm.pause()));
+}
