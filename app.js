@@ -229,3 +229,24 @@ document.querySelectorAll(".story").forEach((el) => el.addEventListener("click",
 }));
 lb.addEventListener("click", () => lb.classList.remove("open"));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+/* ---------- 마우스를 따라다니는 로고 (컴퓨터에서만) ---------- */
+if (S.cursorBuddy && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const buddy = document.createElement("img");
+  buddy.src = S.cursorBuddy;
+  buddy.alt = "";
+  buddy.className = "cursor-buddy";
+  document.body.appendChild(buddy);
+  let mx = -300, my = -300, bx = mx, by = my, shown = false;
+  document.addEventListener("mousemove", (e) => {
+    mx = e.clientX; my = e.clientY;
+    if (!shown) { bx = mx; by = my; buddy.classList.add("on"); shown = true; }
+  });
+  document.addEventListener("mouseleave", () => { buddy.classList.remove("on"); shown = false; });
+  (function follow() {
+    bx += (mx - bx) * 0.14; by += (my - by) * 0.14;
+    const tilt = Math.max(-12, Math.min(12, (mx - bx) * 0.15));
+    buddy.style.transform = `translate(${bx + 18}px, ${by + 22}px) rotate(${tilt}deg)`;
+    requestAnimationFrame(follow);
+  })();
+}

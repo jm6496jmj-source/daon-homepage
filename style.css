@@ -248,6 +248,10 @@ footer b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; co
   nav a, header.solid nav a { color: var(--text); text-shadow: none; padding: 12px 14px; }
 }
 
+/* 마우스를 따라다니는 로고 */
+.cursor-buddy { position: fixed; left: 0; top: 0; z-index: 90; width: 130px; height: auto; pointer-events: none; opacity: 0; transition: opacity .3s; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); will-change: transform; }
+.cursor-buddy.on { opacity: 1; }
+
 /* 휴대폰 화면 */
 @media (max-width: 860px) {
   body { font-size: 16px; }
