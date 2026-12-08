@@ -19,6 +19,10 @@ const ICONS = {
   people: '<circle cx="9" cy="8.5" r="3.2" fill="currentColor" fill-opacity=".12"/><path d="M3 19.5c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M16 14c2.8 0 4.6 1.8 5 4.8"/>',
   bulb: '<path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17.5h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.5z" fill="currentColor" fill-opacity=".15"/>',
   sun: '<circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity=".18"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+  apple: '<path d="M12 8c-2-1.5-6.5-1.2-7 3.5-.4 4 2.3 9 5 9 1 0 1.3-.5 2-.5s1 .5 2 .5c2.7 0 5.4-5 5-9-.5-4.7-5-5-7-3.5z" fill="currentColor" fill-opacity=".15"/><path d="M12 8c0-2 .8-3.6 2.5-4.5"/>',
+  meal: '<path d="M7 3.5v6a2 2 0 0 0 2 2v9M9 3.5v5M5 3.5v5a2 2 0 0 0 2 2"/><path d="M17 20.5v-17c-2.2 1-3.5 3.5-3.5 7 0 1.5.8 2.5 2 2.5h1.5"/>',
+  bed: '<path d="M3 18.5v-10M3 14.5h18v4M21 14.5v-2a3 3 0 0 0-3-3h-7v5" fill="currentColor" fill-opacity=".12"/><circle cx="7" cy="11.5" r="1.8"/><path d="M15 3.5h3l-3 3h3"/>',
+  moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="currentColor" fill-opacity=".15"/><path d="M17 4.5v3M15.5 6h3"/>',
   star: '<path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="currentColor" fill-opacity=".15"/>',
   phone: '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
 };
@@ -180,17 +184,24 @@ if (S.edu.show) sections.push({
 
 if (S.routine.show) sections.push({
   id: "routine", menu: "하루 일과",
-  html: `<section class="block" id="routine"><div class="wrap">
-    ${head("⏰", S.routine.title, "", S.routine.banner)}
-    <div class="routine2">${S.routine.items.map((r, i) => {
-      const c = ROUTINE_COLORS[i % ROUTINE_COLORS.length];
-      return `<div class="rt reveal" style="--c:${c[0]};--c-soft:${c[1]}">
-        <div class="rt-top"><span class="rt-num">${i + 1}</span><span class="rt-time">${esc(r.time)}</span></div>
-        <div class="rt-icon">${esc(r.icon || "⏰")}</div>
-        <b class="rt-name">${esc(r.name)}</b><p>${esc(r.text)}</p>
-      </div>`;
-    }).join("")}</div>
-  </div></section>`,
+  html: (() => {
+    const items = S.routine.items, n = items.length;
+    // 9개면 위 4개 · 아래 5개처럼 두 줄로 나눠요
+    const first = n > 5 ? Math.floor(n / 2) : n;
+    const rows = [items.slice(0, first), items.slice(first)].filter((r) => r.length);
+    let k = 0;
+    const card = (r) => { const i = k++; const tone = i % 2 ? "orange" : "green";
+      return `<div class="rt3 ${tone} reveal">
+        <div class="rt3-top"><span class="rt3-ic">${icon(r.icon || "sun", 30, 1.6)}</span><span class="rt3-time">${esc(r.time)}</span></div>
+        <div class="rt3-pic" aria-hidden="true">${esc(r.pic || "🌱")}</div>
+        <b class="rt3-name">${esc(r.name)}</b>
+        <p>${esc(r.text).replace(/\n/g, "<br>")}</p>
+      </div>`; };
+    return `<section class="block" id="routine">${BRANCH.replace('class="hero-branch"', 'class="rt3-branch"').replace(/id="lf"/, 'id="lf2"').replace(/url\(#lf\)/g, "url(#lf2)")}<div class="wrap">
+    ${head("", S.routine.title, S.routine.text || "", S.routine.banner)}
+    <div class="rt3-board${n % 2 ? " odd" : ""}">${rows.map((row) => `<div class="rt3-row" style="--cols:${row.length}">${row.map(card).join("")}</div>`).join("")}</div>
+  </div></section>`;
+  })(),
 });
 
 if (S.story.show) sections.push({
