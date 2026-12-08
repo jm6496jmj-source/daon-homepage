@@ -149,12 +149,15 @@ const SITE = {
 
   /* ---------- 우리 아이들의 노래 (음악) ---------- */
   music: {
-    show: false,   // 노래 파일(mp3)을 images 옆 music 폴더에 넣고 아래를 채운 뒤 true 로 바꾸세요
-    title: "우리 아이들의 노래",
-    text: "우리 친구들이 목소리를 모아 부른 노래예요.\n눌러서 들어 보세요 🎵",
-    // 노래를 더하려면 { title, singer, file, color } 한 묶음을 복사해 붙이세요
+    show: true,
+    title: "함께 듣는 클래식",
+    text: "아이들과 함께 듣는 잔잔한 클래식 오르골 음악이에요.\n눌러서 들어 보세요 🎵",
+    // 노래를 더하려면 { title, singer, file, color } 한 묶음을 복사해 붙이세요 (mp3 파일은 music 폴더에)
     tracks: [
-      { title: "노래 제목", singer: "지혜반 친구들", file: "music/song1.mp3", color: "#f06595" },
+      { title: "반짝반짝 작은 별", singer: "모차르트 · 작은 별 변주곡 주제", file: "music/twinkle.mp3", color: "#f06595" },
+      { title: "자장가", singer: "브람스", file: "music/lullaby.mp3", color: "#9775fa" },
+      { title: "엘리제를 위하여", singer: "베토벤", file: "music/fur_elise.mp3", color: "#339af0" },
+      { title: "환희의 송가", singer: "베토벤 · 교향곡 9번", file: "music/ode_to_joy.mp3", color: "#40c057" },
     ],
   },
 
