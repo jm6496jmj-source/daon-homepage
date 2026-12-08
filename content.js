@@ -19,6 +19,17 @@ const SITE = {
   subName: "광명시립",                    // 이름 위 작은 글자 (없으면 "" 로 비워두기)
   fullName: "광명시립더헤리티지다온어린이집",   // 브라우저 탭 제목, 카톡·검색에 보이는 이름
   logo: "images/logo-full.png",         // 로고 그림, 없으면 "" → 🌱 표시
+  /* 맨 위 메뉴 (왼쪽부터 순서대로). go 는 아래 칸의 이름이에요. 없는 칸은 자동으로 빠집니다 */
+  nav: [
+    { label: "홈", icon: "home", color: "#9b6cf0", go: "top" },
+    { label: "어린이집소개", icon: "sprout", color: "#4fae5a", go: "about" },
+    { label: "보육과정", icon: "heart", color: "#f2b705", go: "curriculum" },
+    { label: "우리반이야기", icon: "camera", color: "#b07af0", go: "classes" },
+    { label: "행사앨범", icon: "calendar", color: "#f06595", go: "story" },
+    { label: "공지사항", icon: "megaphone", color: "#f59f00", go: "notice" },   // 공지사항 칸을 만들면 자동으로 나타나요
+    { label: "입소안내", icon: "doc", color: "#d4a62a", go: "enroll" },
+    { label: "오시는길", icon: "pin", color: "#f08c3a", go: "location" },
+  ],
   cursorBuddy: "images/cursor-logo.png",   // 마우스를 따라다니는 그림 (컴퓨터에서만), 끄려면 "" 로
   phone: "02-6294-7070",
   address: "경기도 광명시 시청로 70 (철산동)",

@@ -198,7 +198,21 @@ if (S.location.show) {
 
 /* ---------- 화면에 그리기 ---------- */
 document.getElementById("main").innerHTML = sections.map((s) => s.html).join("");
-document.getElementById("navList").innerHTML = sections.filter((s) => s.id !== "top").map((s) => `<li><a href="#${s.id}">${esc(s.menu)}</a></li>`).join("");
+const NAV_ICONS = {
+  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10" fill="currentColor" fill-opacity=".15"/><path d="M10 19.5v-5h4v5"/>',
+  sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4-3-6.500-8-6 0 4 3 6.500 8 6z" fill="currentColor" fill-opacity=".2"/><path d="M12 14c0-3.500 2.500-6 7.500-5.500 0 3.500-2.500 6-7.500 5.500z" fill="currentColor" fill-opacity=".2"/>',
+  heart: '<path d="M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.200 12 20 12 20z" fill="currentColor" fill-opacity=".25"/>',
+  camera: '<path d="M4 8h3.500l1.500-2.500h6L16.500 8H20v11H4z" fill="currentColor" fill-opacity=".15"/><circle cx="12" cy="13.500" r="3.500"/>',
+  calendar: '<rect x="4" y="5.500" width="16" height="14.500" rx="2.500" fill="currentColor" fill-opacity=".15"/><path d="M4 10.500h16M8.500 3.500v4M15.500 3.500v4"/><path d="M8.500 14.500h2M13.500 14.500h2"/>',
+  megaphone: '<path d="M4 10v4h3l8 4V6L7 10z" fill="currentColor" fill-opacity=".25"/><path d="M18 9.500c1.500 1.500 1.500 3.500 0 5"/><path d="M7 14l1.500 5"/>',
+  doc: '<path d="M6 3.500h8l4 4V20.500H6z" fill="currentColor" fill-opacity=".15"/><path d="M14 3.500v4h4M9 12h6M9 15.500h6"/>',
+  pin: '<path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z" fill="currentColor" fill-opacity=".2"/><circle cx="12" cy="10" r="2.500"/>',
+};
+const NAV = S.nav || sections.filter((x) => x.id !== "top").map((x) => ({ label: x.menu, go: x.id }));
+document.getElementById("navList").innerHTML = NAV
+  .filter((n) => n.go === "top" || sections.some((x) => x.id === n.go))
+  .map((n) => `<li><a href="#${esc(n.go)}">${n.icon ? `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:${esc(n.color || "var(--main)")}">${NAV_ICONS[n.icon] || ""}</svg>` : ""}<span>${esc(n.label)}</span></a></li>`)
+  .join("");
 
 document.title = S.fullName || S.name;
 document.querySelector('meta[name="description"]').content = S.description;
