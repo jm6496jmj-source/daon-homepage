@@ -144,6 +144,17 @@ const SITE = {
     ],
   },
 
+  /* ---------- 우리 아이들의 노래 (음악) ---------- */
+  music: {
+    show: false,   // 노래 파일(mp3)을 images 옆 music 폴더에 넣고 아래를 채운 뒤 true 로 바꾸세요
+    title: "우리 아이들의 노래",
+    text: "우리 친구들이 목소리를 모아 부른 노래예요.\n눌러서 들어 보세요 🎵",
+    // 노래를 더하려면 { title, singer, file, color } 한 묶음을 복사해 붙이세요
+    tracks: [
+      { title: "노래 제목", singer: "지혜반 친구들", file: "music/song1.mp3", color: "#f06595" },
+    ],
+  },
+
   /* ---------- 교육 이야기 (특색 프로그램) ---------- */
   edu: {
     show: true,

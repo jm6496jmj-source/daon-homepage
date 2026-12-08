@@ -79,7 +79,7 @@ section.block { padding: 110px 0; }
 section.block:nth-of-type(even) { background: var(--bg-alt); }
 .sec-head { text-align: center; margin-bottom: 52px; }
 .sec-head .icon { font-size: 34px; }
-.sec-banner { display: block; width: min(300px, 70%); height: auto; margin: 0 auto 8px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.12)); }
+.sec-banner { display: block; width: min(200px, 55%); height: auto; margin: 0 auto 6px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.12)); }
 .sec-head h2 { font-family: "Jua", sans-serif; font-weight: 400; font-size: clamp(30px, 4vw, 40px); color: var(--main); }
 .sec-head p { margin-top: 12px; color: var(--text-soft); white-space: pre-line; }
 
@@ -276,6 +276,21 @@ footer b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; co
   nav ul { flex-direction: column; padding: 10px 16px 18px; gap: 2px; }
   nav a, header.solid nav a { color: var(--text); text-shadow: none; padding: 12px 14px; }
 }
+
+/* 노래 */
+.songs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
+.song { position: relative; display: flex; align-items: center; gap: 16px; background: #fff; border: 3px dashed var(--c); border-radius: 30px; padding: 18px 22px; overflow: hidden; }
+.song-btn { flex: none; width: 64px; height: 64px; border: 0; border-radius: 50%; background: var(--c); color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.12); transition: transform .15s; }
+.song-btn:hover { transform: scale(1.08); }
+.song-info { flex: 1; min-width: 0; }
+.song-info b { display: block; font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; color: var(--c); }
+.song-info span { display: block; font-size: 14.5px; color: var(--text-soft); margin-bottom: 8px; }
+.song-bar { height: 10px; background: #f1ebe0; border-radius: 99px; overflow: hidden; cursor: pointer; }
+.song-bar i { display: block; height: 100%; width: 0; background: var(--c); border-radius: 99px; }
+.song-notes { position: absolute; right: 16px; top: 8px; font-size: 22px; color: var(--c); opacity: .25; }
+.song.playing { background: #fffbe9; }
+.song.playing .song-notes { opacity: 1; animation: noteBob 1s ease-in-out infinite; }
+@keyframes noteBob { 50% { transform: translateY(-6px) rotate(8deg); } }
 
 /* 챗봇 */
 .cb { position: fixed; right: 22px; bottom: 22px; z-index: 95; font-family: "Gowun Dodum", sans-serif; }

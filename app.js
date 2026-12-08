@@ -103,6 +103,20 @@ if (S.classes && S.classes.show) sections.push({
   </div></section>`,
 });
 
+if (S.music && S.music.show && S.music.tracks.length) sections.push({
+  id: "music", menu: "노래",
+  html: `<section class="block" id="music"><div class="wrap">
+    ${head("🎵", S.music.title, S.music.text)}
+    <div class="songs">${S.music.tracks.map((t, i) => `<div class="song reveal" data-i="${i}" style="--c:${esc(t.color || "#f06595")}">
+      <button class="song-btn" type="button" aria-label="${esc(t.title)} 재생">▶</button>
+      <div class="song-info"><b>${esc(t.title)}</b><span>${esc(t.singer || "")}</span>
+        <div class="song-bar"><i></i></div></div>
+      <div class="song-notes" aria-hidden="true">♪ ♫</div>
+      <audio preload="none" src="${esc(t.file)}"></audio>
+    </div>`).join("")}</div>
+  </div></section>`,
+});
+
 if (S.edu.show) sections.push({
   id: "edu", menu: S.edu.title,
   html: `<section class="block" id="edu"><div class="wrap">
@@ -293,3 +307,15 @@ if (S.chatbot && S.chatbot.show) {
   root.querySelector(".cb-close").addEventListener("click", () => root.classList.remove("open"));
   body.addEventListener("click", (e) => { const a = e.target.closest("a[data-go]"); if (a) root.classList.remove("open"); });
 }
+
+/* ---------- 노래 재생 (한 번에 한 곡만, 눌렀을 때만 재생) ---------- */
+document.querySelectorAll(".song").forEach((box) => {
+  const audio = box.querySelector("audio"), btn = box.querySelector(".song-btn"), bar = box.querySelector(".song-bar i");
+  const stopOthers = () => document.querySelectorAll(".song audio").forEach((a) => { if (a !== audio) a.pause(); });
+  btn.addEventListener("click", () => { if (audio.paused) { stopOthers(); audio.play(); } else audio.pause(); });
+  audio.addEventListener("play", () => { box.classList.add("playing"); btn.textContent = "❚❚"; });
+  audio.addEventListener("pause", () => { box.classList.remove("playing"); btn.textContent = "▶"; });
+  audio.addEventListener("ended", () => { audio.currentTime = 0; bar.style.width = "0"; });
+  audio.addEventListener("timeupdate", () => { if (audio.duration) bar.style.width = (audio.currentTime / audio.duration * 100) + "%"; });
+  box.querySelector(".song-bar").addEventListener("click", (e) => { const r = e.currentTarget.getBoundingClientRect(); if (audio.duration) audio.currentTime = audio.duration * (e.clientX - r.left) / r.width; });
+});
