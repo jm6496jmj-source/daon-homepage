@@ -21,35 +21,52 @@ const SITE = {
   logo: "images/logo-full.png",         // 로고 그림, 없으면 "" → 🌱 표시
   /* 맨 위 메뉴 (왼쪽부터 순서대로). go 는 아래 칸의 이름이에요. 없는 칸은 자동으로 빠집니다 */
   nav: [
-    { label: "홈", bg: "#efe6ff", icon: "home", color: "#9b6cf0", go: "top" },
-    { label: "어린이집소개", bg: "#e2f5e2", icon: "sprout", color: "#4fae5a", go: "about" },
-    { label: "보육과정", bg: "#fff3c4", icon: "heart", color: "#f2b705", go: "curriculum" },
-    { label: "우리반이야기", bg: "#f3e7ff", icon: "camera", color: "#b07af0", go: "classes" },
-    { label: "행사앨범", bg: "#ffe3ee", icon: "calendar", color: "#f06595", go: "story" },
-    { label: "공지사항", bg: "#ffeccc", icon: "megaphone", color: "#f59f00", go: "notice" },   // 공지사항 칸을 만들면 자동으로 나타나요
-    { label: "입소안내", bg: "#fff1c9", icon: "doc", color: "#d4a62a", go: "enroll" },
-    { label: "오시는길", bg: "#ffe6d2", icon: "pin", color: "#f08c3a", go: "location" },
+    { label: "어린이집 소개", go: "about" },
+    { label: "보육철학", go: "philosophy" },
+    { label: "보육과정", go: "curriculum" },
+    { label: "반 소개", go: "classes" },
+    { label: "교육 이야기", go: "edu" },
+    { label: "행사앨범", go: "story" },
+    { label: "공지사항", go: "notice" },   // 공지사항 칸을 만들면 자동으로 나타나요
+    { label: "입소안내", go: "enroll" },
+    { label: "오시는 길", go: "location" },
   ],
-  cursorBuddy: "images/cursor-logo.png",   // 마우스를 따라다니는 그림 (컴퓨터에서만), 끄려면 "" 로
+  cursorBuddy: "",   // 마우스를 따라다니는 그림 (컴퓨터에서만). 켜려면 "images/cursor-logo.png"
   phone: "02-6294-7070",
   address: "경기도 광명시 시청로 70 (철산동)",
   description: "만 0세부터 5세까지, 아이의 하루가 행복한 추억이 되는 곳. 광명시립더헤리티지다온어린이집입니다.", // 카톡·검색에 보이는 소개
 
-  /* ---------- 맨 위 큰 사진 ---------- */
+  /* ---------- 맨 위 첫 화면 ---------- */
   hero: {
-    photo: "images/hero-building.jpg",
-    textPosition: "bottom",   // 글자 위치: "bottom"(사진 아래쪽) 또는 "" (가운데 왼쪽)
-    title: "아이의 하루가\n행복한 추억이 되는 곳",   // \n 은 줄바꿈
-    text: "오늘도 아이들은 웃고, 놀고, 배우며\n자신만의 속도로 자랍니다.",
-    button1: "입학 안내",
-    button2: "우리 이야기",
+    photo: "images/hero-main.jpg",   // 오른쪽 큰 사진 (가로로 긴 사진이 잘 어울려요). 지금은 임시 사진이에요
+    small: "아이의 오늘이\n더 행복해지는 곳",   // 이름 위 작은 글 (\n 은 줄바꿈)
+    title: "시립더헤리티지다온\n어린이집",          // 큰 이름
+    titleColor: "더헤리티지다온",                     // 큰 이름에서 초록색으로 칠할 글자
+    // 동그라미 세 개 — icon 종류: sprout(새싹) heart(하트) leaf(잎) sun(해) star(별) people(사람)
+    values: [
+      { icon: "sprout", text: "존중하는 아이" },
+      { icon: "heart", text: "함께하는 아이" },
+      { icon: "leaf", text: "스스로\n성장하는 아이" },
+    ],
   },
+
+  /* ---------- 첫 화면 아래 바로가기 단추 ---------- */
+  // go 는 아래 칸의 이름이에요. icon 종류: calendar sprout clock book people doc pin camera heart phone
+  quick: [
+    { icon: "camera", text: "행사앨범", go: "story", color: "#e8836f" },
+    { icon: "sprout", text: "보육과정", go: "curriculum", color: "#6f9b4f" },
+    { icon: "clock", text: "하루 일과", go: "routine", color: "#e0a043" },
+    { icon: "book", text: "교육 이야기", go: "edu", color: "#a77fcf" },
+    { icon: "people", text: "반 소개", go: "classes", color: "#5b8fcf" },
+    { icon: "doc", text: "입소안내", go: "enroll", color: "#c99a3c" },
+    { icon: "pin", text: "오시는 길", go: "location", color: "#e8a23a" },
+  ],
 
   /* ---------- 우리의 하루 (사진 2장) ---------- */
   day: {
     show: true,
     title: "우리의 하루",
-    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
+    banner: "",   // 제목 위 그림 (없으면 "" → 나뭇잎 장식). 예: "images/daon-banner.png"
     text: "작은 손으로 흙을 만지고, 친구와 함께 웃으며,\n자연 속에서 배우는 하루.",
     photos: ["images/day1.jpg", "images/day2.jpg"],
     badges: [
@@ -63,7 +80,7 @@ const SITE = {
   about: {
     show: true,
     title: "어린이집 소개",
-    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
+    banner: "",   // 제목 위 그림 (없으면 "" → 나뭇잎 장식). 예: "images/daon-banner.png"
     photo: "images/about.jpg",
     headline: "행복한 아이들이 있는 곳,\n여기는 더헤리티지다온어린이집입니다.",
     headlineColor: "더헤리티지다온어린이집",   // 제목에서 색을 칠할 글자
@@ -88,19 +105,20 @@ const SITE = {
   philosophy: {
     show: true,
     title: "보육철학",
-    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
+    banner: "",   // 제목 위 그림 (없으면 "" → 나뭇잎 장식). 예: "images/daon-banner.png"
     headline: "인성교육을 기반으로 한\n모아맘보육재단 핵심 Program",
+    headlineColor: "핵심 Program",   // 제목에서 초록색으로 칠할 글자
     quote: "단순한 지식을 넘어 스스로 생각하고 질문하여 세상을 알아가는 아이들",
     center: "작은 철학자",
-    centerImage: "images/daon-banner.png",   // '작은 철학자' 위 그림, 없으면 "" → 로고
-    kids: ["images/char-yeppeun-girl-cut.png", "images/char-bareun-boy-cut.png"],   // 제목 양옆 캐릭터(왼쪽, 오른쪽), 없으면 []
+    centerImage: "",   // '작은 철학자' 위 그림, 없으면 "" → 새싹 그림
+    kids: [],   // 제목 양옆 캐릭터(왼쪽, 오른쪽). 예: ["images/char-yeppeun-girl-cut.png", "images/char-bareun-boy-cut.png"]
     // 네 칸 순서: 왼쪽 위, 오른쪽 위, 왼쪽 아래, 오른쪽 아래
-    // color 글자색 · bg 카드 바탕(위, 아래) · edge 카드 아래 테두리 · kicons 핵심 단어 앞 그림 · deco 카드 구석 큰 그림
+    // icon 제목 앞 그림(sprout leaf bulb people heart) · color 그림·강조 색 · bg 카드 바탕 · deco 카드 구석 그림
     items: [
-      { name: "모아배움다리", color: "#e0457b", bg: ["#ffe9f0", "#ffd2e2"], edge: "#f3b4cb", keywords: ["자기조절", "사회정서", "도덕성"], kicons: ["❤️", "🧑‍🤝‍🧑", "🌱"], deco: "📚", aim: "세상을 잇는 아이들", sub: "이음교육" },
-      { name: "모아돋움다리", color: "#1d8a8c", bg: ["#dcf6f3", "#c4ebe7"], edge: "#a3d9d4", keywords: ["신뢰감"], kicons: ["🛡️"], deco: "🏠", aim: "작은 세상을 경험하는 아이", sub: "기질(적응)" },
-      { name: "STEAM", rainbow: true, color: "#f0527a", bg: ["#fff5cc", "#ffeaa6"], edge: "#f0d37a", keywords: ["창의", "배려", "소통", "협업"], kicons: ["💡", "⚙️", "💬", "🧩"], deco: "🔍", aim: "질문하는 아이들", sub: "팅커링(탐색) · 메이킹(문제 해결)" },
-      { name: "모아한울", color: "#6b3fb8", bg: ["#ece2fc", "#dccdf6"], edge: "#c3b0ec", keywords: ["자기존중", "타자존중", "공동체 의식"], kicons: ["💗", "⭐", "👥"], deco: "🌱", aim: "가치를 아는 아이들", sub: "한울향 · 한울숲 · 한울타리" },
+      { name: "모아배움다리", icon: "sprout", color: "#7aa35a", bg: "#fbece6", keywords: ["자기조절", "사회정서", "도덕성"], deco: "🌱", aim: "세상을 잇는 아이들", sub: "이음교육" },
+      { name: "모아돋움다리", icon: "leaf", color: "#6f9b4f", bg: "#eef3e1", keywords: ["신뢰감"], deco: "🏠", aim: "작은 세상을 경험하는 아이", sub: "기질(적응)" },
+      { name: "STEAM", icon: "bulb", color: "#e0a43a", bg: "#fbf2dc", keywords: ["창의", "배려", "소통", "협업"], deco: "🔍", aim: "질문하는 아이들", sub: "팅커링(탐색) · 메이킹(문제 해결)" },
+      { name: "모아한울", icon: "people", color: "#5b8fcf", bg: "#e8f0f7", keywords: ["자기존중", "타자존중", "공동체 의식"], deco: "💚", aim: "가치를 아는 아이들", sub: "한울향 · 한울숲 · 한울타리" },
     ],
   },
 
@@ -134,7 +152,7 @@ const SITE = {
   classes: {
     show: true,
     title: "반 소개",
-    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
+    banner: "",   // 제목 위 그림 (없으면 "" → 나뭇잎 장식). 예: "images/daon-banner.png"
     text: "만 0세부터 5세까지, 연령별 2개 반씩 모두 12개 반이 함께해요.",
     // 캐릭터 그림: characters: ["images/그림1.jpg", "images/그림2.jpg"], characterName: "이름", 을 넣으면 아이콘 대신 캐릭터가 나옵니다
     // 연령마다 한 묶음입니다. 반을 더하려면 { name: "...", teachers: "...", kids: "..." }, 한 줄을 복사해 붙이세요
@@ -184,7 +202,7 @@ const SITE = {
   edu: {
     show: true,
     title: "교육 이야기",
-    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
+    banner: "",   // 제목 위 그림 (없으면 "" → 나뭇잎 장식). 예: "images/daon-banner.png"
     quote: "놀이는 아이의 본능이고, 아이들은 놀이하며 배우고 자랍니다.",
     text: "영유아·놀이중심의 표준보육과정을 바탕으로, 아이의 흥미와 관심에서 출발한 놀이 속에서 자연스럽게 배움이 일어나도록 하루를 꾸립니다.",
     // photo 를 "" 로 비우면 그림 없이 아이콘만 크게 나옵니다
@@ -200,7 +218,7 @@ const SITE = {
   routine: {
     show: true,
     title: "우리의 하루 일과",
-    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
+    banner: "",   // 제목 위 그림 (없으면 "" → 나뭇잎 장식). 예: "images/daon-banner.png"
     // icon 은 그림 글자(이모지)입니다. 칸 색깔은 순서대로 자동으로 알록달록하게 칠해집니다
     items: [
       { time: "07:30", icon: "🌅", name: "등원 및 맞이하기", text: "선생님과 반갑게 인사하며 하루를 열어요" },
@@ -218,7 +236,7 @@ const SITE = {
   story: {
     show: true,
     title: "오늘의 풍경",
-    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
+    banner: "",   // 제목 위 그림 (없으면 "" → 나뭇잎 장식). 예: "images/daon-banner.png"
     // 사진을 더 넣고 싶으면 { photo: "...", text: "..." }, 한 줄을 복사해 붙이세요
     items: [
       { photo: "images/story1.jpg", text: "알록달록 구슬 꿰기 놀이" },
@@ -233,7 +251,7 @@ const SITE = {
   enroll: {
     show: true,
     title: "입학 안내",
-    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
+    banner: "",   // 제목 위 그림 (없으면 "" → 나뭇잎 장식). 예: "images/daon-banner.png"
     hours: [
       { name: "어린이집 운영", time: "평일 07:30 ~ 21:30" },
       { name: "기본보육", time: "09:00 ~ 16:30" },

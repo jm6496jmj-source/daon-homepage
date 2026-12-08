@@ -3,8 +3,31 @@
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const S = SITE;
 
-function head(icon, title, text, banner) {
-  return `<div class="sec-head reveal">${banner ? `<img class="sec-banner" src="${esc(banner)}" alt="The Daon HAPPY KIDS">` : `<div class="icon">${icon}</div>`}<h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ""}</div>`;
+/* 선 그림 아이콘 (24칸 기준) */
+const ICONS = {
+  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
+  sprout: '<path d="M12 21v-8"/><path d="M12 13c0-4-3-6.5-8-6 0 4 3 6.5 8 6z" fill="currentColor" fill-opacity=".18"/><path d="M12 14.5c0-3.5 2.5-6 7.5-5.5 0 3.5-2.5 6-7.5 5.5z" fill="currentColor" fill-opacity=".18"/>',
+  leaf: '<path d="M5 19c0-8 5-13.5 15-14 0 9-5.5 14-13 14z" fill="currentColor" fill-opacity=".18"/><path d="M5 19c3-4 6-7 10-9.5"/>',
+  heart: '<path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z" fill="currentColor" fill-opacity=".18"/>',
+  camera: '<path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z" fill="currentColor" fill-opacity=".12"/><circle cx="12" cy="13.5" r="3.5"/>',
+  calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5" fill="currentColor" fill-opacity=".12"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4M8.5 14.5h2M13.5 14.5h2"/>',
+  megaphone: '<path d="M4 10v4h3l8 4V6L7 10z" fill="currentColor" fill-opacity=".15"/><path d="M18 9.5c1.5 1.5 1.5 3.5 0 5M7 14l1.5 5"/>',
+  doc: '<path d="M6 3.5h8l4 4v13H6z" fill="currentColor" fill-opacity=".12"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/>',
+  pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="currentColor" fill-opacity=".15"/><circle cx="12" cy="10" r="2.5"/>',
+  clock: '<circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity=".12"/><path d="M12 7.5V12l3 2"/>',
+  book: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z" fill="currentColor" fill-opacity=".12"/><path d="M12 6.5v13"/>',
+  people: '<circle cx="9" cy="8.5" r="3.2" fill="currentColor" fill-opacity=".12"/><path d="M3 19.5c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M16 14c2.8 0 4.6 1.8 5 4.8"/>',
+  bulb: '<path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17.5h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.5z" fill="currentColor" fill-opacity=".15"/>',
+  sun: '<circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity=".18"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+  star: '<path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="currentColor" fill-opacity=".15"/>',
+  phone: '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
+};
+const icon = (name, size = 24, w = 1.7) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.sprout}</svg>`;
+// 제목 양옆 작은 나뭇잎
+const SPRIG = (flip) => `<svg class="sprig${flip ? " flip" : ""}" viewBox="0 0 40 28" width="34" height="24" aria-hidden="true"><path d="M4 24C14 20 22 14 30 4" fill="none" stroke="#8db36b" stroke-width="1.6" stroke-linecap="round"/><path d="M14 18c-6 1-10-2-11-7 6-1 10 2 11 7z" fill="#a9cc84"/><path d="M22 11c-1-6 2-9 7-10 1 5-2 9-7 10z" fill="#8db36b"/><path d="M21 13c5-3 10-2 13 2-5 3-10 2-13-2z" fill="#b9d797"/></svg>`;
+
+function head(iconTxt, title, text, banner) {
+  return `<div class="sec-head reveal">${banner ? `<img class="sec-banner" src="${esc(banner)}" alt="">` : ""}<div class="sec-title">${SPRIG(false)}<h2>${esc(title)}</h2>${SPRIG(true)}</div>${text ? `<p>${esc(text)}</p>` : ""}</div>`;
 }
 
 const sections = [];
@@ -15,21 +38,32 @@ const ROUTINE_COLORS = [
   ["#15aabf", "#e0f7fa"], ["#339af0", "#e3f0ff"], ["#9775fa", "#f0ebff"], ["#4c5fd5", "#e5e8fb"],
 ];
 
-// 맨 위 큰 사진
+// 맨 위 첫 화면 — 사진 + 이름 + 동그라미 세 개, 아래에 바로가기 단추
+const BRANCH = `<svg class="hero-branch" viewBox="0 0 340 280" aria-hidden="true">
+  <defs><linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3e09b"/><stop offset="1" stop-color="#7fb25a"/></linearGradient></defs>
+  <path d="M-10 18C60 30 120 70 175 128S270 230 330 262" fill="none" stroke="#8a6d4b" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+  ${[[18,22,-20,1],[40,34,35,.95],[62,30,-35,1],[86,52,40,.9],[104,56,-30,1],[128,82,45,.95],[146,86,-25,.9],[166,112,50,1],[186,128,-15,.92],[206,150,55,.88],[226,170,-10,.95],[250,194,60,.85],[272,214,0,.9],[300,236,65,.8]]
+    .map(([x, y, r, o], k) => `<path transform="translate(${x} ${y}) rotate(${r + 20}) scale(${1.05 - k * 0.03})" d="M0 0C10-16 36-18 50 0 36 18 10 16 0 0z" fill="url(#lf)" opacity="${o}"/>`).join("")}
+</svg>`;
 sections.push({
   id: "top", menu: "홈",
-  html: `<section class="hero${S.hero.textPosition === "bottom" ? " text-bottom" : ""}" id="top">
-    <div class="hero-bg" style="background-image:url('${esc(S.hero.photo)}')"></div>
-    <div class="wrap">
-      <h1>${esc(S.hero.title)}</h1>
-      <p>${esc(S.hero.text)}</p>
-      <div class="hero-btns">
-        ${S.enroll.show ? `<a class="btn btn-main" href="#enroll">${esc(S.hero.button1)} 🌿</a>` : ""}
-        ${S.story.show ? `<a class="btn btn-ghost" href="#story">${esc(S.hero.button2)} ♡</a>` : ""}
-      </div>
+  html: (() => {
+    const h = S.hero, color = h.titleColor ? esc(h.titleColor) : "";
+    const title = esc(h.title).split("\n").map((l) => (color ? l.replace(color, `<em>${color}</em>`) : l)).join("<br>");
+    const quick = (S.quick || []).filter((q) => S[q.go] ? S[q.go].show !== false : true);
+    return `<section class="hero2" id="top">
+    <div class="hero-photo"><img src="${esc(h.photo)}" alt=""></div>
+    ${BRANCH}
+    <div class="wrap hero-in">
+      <p class="hero-small">${esc(h.small).replace(/\n/g, "<br>")}</p>
+      <div class="hero-title"><h1>${title}<svg class="hero-heart" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 34C18 26 10 19 12 11c2-6 10-7 14-1 3-6 12-6 14 1 2 7-5 14-10 23z" fill="none" stroke="#8dbb5f" stroke-width="2.6" stroke-linecap="round"/></svg></h1>
+      <svg class="hero-line" viewBox="0 0 200 16" aria-hidden="true"><path d="M3 12C60 2 130 0 197 8" fill="none" stroke="#a6c97e" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div class="hero-values">${(h.values || []).map((v) => `<div class="hv">${icon(v.icon, 40, 1.6)}<span>${esc(v.text).replace(/\n/g, "<br>")}</span></div>`).join("")}</div>
     </div>
-    <a class="scroll-hint" href="#${S.day.show ? "day" : "about"}" aria-label="아래로">⌄</a>
-  </section>`,
+    <svg class="hero-wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C220 20 420 30 640 62S1100 110 1440 40V140H0z" fill="#e4eed6"/><path d="M0 98C260 58 470 64 700 88S1120 126 1440 80V140H0z" fill="var(--bg)"/></svg>
+  </section>
+  ${quick.length ? `<div class="wrap"><div class="quick reveal" role="navigation" aria-label="바로가기">${quick.map((q) => `<a href="#${esc(q.go)}" style="--c:${esc(q.color || "var(--main)")}">${icon(q.icon, 44, 1.6)}<span>${esc(q.text)}</span></a>`).join("")}</div></div>` : ""}`;
+  })(),
 });
 
 if (S.day.show) sections.push({
@@ -61,34 +95,29 @@ if (S.philosophy && S.philosophy.show) sections.push({
   id: "philosophy", menu: S.philosophy.title,
   html: (() => {
     const ph = S.philosophy, lines = String(ph.headline).split("\n");
-    const flowers = [["🌼", 4, 20, 46], ["🌷", 11, 6, 40], ["🌸", 19, 24, 38], ["🌼", 33, 8, 34], ["🌷", 46, 16, 36], ["🌸", 60, 6, 40], ["🌼", 72, 22, 36], ["🌷", 83, 8, 42], ["🌸", 91, 24, 46], ["🌼", 97, 6, 34]];
-    return `<section class="block ph-pastel" id="philosophy">
-    <i class="ph-cloud c1"></i><i class="ph-cloud c2"></i><i class="ph-cloud c3"></i><i class="ph-rainbow"></i>
-    <span class="ph-leaf l1" aria-hidden="true">🌿</span><span class="ph-leaf l2" aria-hidden="true">🍃</span>
+    const hc = ph.headlineColor ? esc(ph.headlineColor) : "";
+    const headline = lines.map((l) => (hc ? esc(l).replace(hc, `<em>${hc}</em>`) : esc(l))).join("<br>");
+    return `<section class="block ph2" id="philosophy">
     <div class="wrap">
-      <div class="ph-title reveal">
-        ${ph.banner ? `<img class="ph-title-logo" src="${esc(ph.banner)}" alt="The Daon HAPPY KIDS">` : ""}
-        <div class="ph-badge"><span>🌿</span><h2>${esc(ph.title)}</h2><span class="flip">🌿</span></div>
-      </div>
-      <div class="ph-top reveal">
-        ${ph.kids && ph.kids[0] ? `<img class="ph-kid" src="${esc(ph.kids[0])}" alt="">` : "<i></i>"}
-        <div class="ph-head">
-          <h3 class="ph-headline">${lines.map((l, k) => (k === lines.length - 1 ? `<span class="hl">${esc(l)}</span>` : esc(l))).join("<br>")}</h3>
-          <p class="ph-quote">♡ ${esc(ph.quote)} ♡</p>
+      ${head("", ph.title, "", ph.banner)}
+      <div class="ph2-top reveal">
+        ${ph.kids && ph.kids[0] ? `<img class="ph-kid" src="${esc(ph.kids[0])}" alt="">` : ""}
+        <div>
+          <h3 class="ph2-headline">${headline}</h3>
+          <p class="ph2-quote">${icon("leaf", 18, 1.8)}<span>${esc(ph.quote)}</span>${icon("leaf", 18, 1.8)}</p>
         </div>
-        ${ph.kids && ph.kids[1] ? `<img class="ph-kid" src="${esc(ph.kids[1])}" alt="">` : "<i></i>"}
+        ${ph.kids && ph.kids[1] ? `<img class="ph-kid" src="${esc(ph.kids[1])}" alt="">` : ""}
       </div>
-      <div class="ph-board reveal">
-        <div class="ph-center"><span class="sp" aria-hidden="true">✨</span>${ph.centerImage ? `<img src="${esc(ph.centerImage)}" alt="">` : S.logo ? `<img src="${esc(S.logo)}" alt="">` : "🌱"}<b>${esc(ph.center)}</b></div>
-        ${ph.items.map((it, ix) => `<div class="ph-card ${ix % 2 ? "r" : "l"}${it.rainbow ? " rainbow" : ""}" style="--c:${esc(it.color)};--b1:${esc((it.bg || ["#fff", "#fff"])[0])};--b2:${esc((it.bg || ["#fff", "#fff"])[1])};--edge:${esc(it.edge || "#e5dccb")}">
-          <h4>${esc(it.name)}</h4>
-          <div class="ph-keys">${it.keywords.map((k, n) => `<span>${it.kicons && it.kicons[n] ? `<em>${esc(it.kicons[n])}</em>` : ""}${esc(k)}</span>`).join("")}</div>
-          <div class="ph-aim"><b>${esc(it.aim)}</b><small>${esc(it.sub)}</small></div>
-          ${it.deco ? `<span class="ph-deco" aria-hidden="true">${esc(it.deco)}</span>` : ""}
+      <div class="ph2-board reveal">
+        <div class="ph2-center">${ph.centerImage ? `<img src="${esc(ph.centerImage)}" alt="">` : icon("sprout", 54, 1.4)}<b>${esc(ph.center)}</b><svg viewBox="0 0 80 10" width="70" aria-hidden="true"><path d="M3 7C25 1 55 1 77 5" fill="none" stroke="#8dbb5f" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        ${ph.items.map((it, ix) => `<div class="ph2-card ${ix % 2 ? "r" : "l"}" style="--c:${esc(it.color || "var(--main)")};--b:${esc(Array.isArray(it.bg) ? it.bg[0] : it.bg || "#fff")}">
+          <h4>${icon(it.icon || "sprout", 34, 1.7)}<span>${esc(it.name)}</span></h4>
+          <div class="ph2-keys">${it.keywords.map((k) => `<span>${esc(k)}</span>`).join("")}</div>
+          <div class="ph2-aim"><b>${esc(it.aim)}</b><small>${esc(it.sub)}</small></div>
+          ${it.deco ? `<span class="ph2-deco" aria-hidden="true">${esc(it.deco)}</span>` : ""}
         </div>`).join("")}
       </div>
     </div>
-    <div class="ph-grass" aria-hidden="true">${flowers.map((f) => `<span style="left:${f[1]}%;bottom:${f[2]}px;font-size:${f[3]}px">${f[0]}</span>`).join("")}</div>
   </section>`;
   })(),
 });
@@ -217,21 +246,17 @@ if (S.location.show) {
 
 /* ---------- 화면에 그리기 ---------- */
 document.getElementById("main").innerHTML = sections.map((s) => s.html).join("");
-const NAV_ICONS = {
-  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10" fill="currentColor" fill-opacity=".15"/><path d="M10 19.5v-5h4v5"/>',
-  sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4-3-6.500-8-6 0 4 3 6.500 8 6z" fill="currentColor" fill-opacity=".2"/><path d="M12 14c0-3.500 2.500-6 7.500-5.500 0 3.500-2.500 6-7.500 5.500z" fill="currentColor" fill-opacity=".2"/>',
-  heart: '<path d="M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.200 12 20 12 20z" fill="currentColor" fill-opacity=".25"/>',
-  camera: '<path d="M4 8h3.500l1.500-2.500h6L16.500 8H20v11H4z" fill="currentColor" fill-opacity=".15"/><circle cx="12" cy="13.500" r="3.500"/>',
-  calendar: '<rect x="4" y="5.500" width="16" height="14.500" rx="2.500" fill="currentColor" fill-opacity=".15"/><path d="M4 10.500h16M8.500 3.500v4M15.500 3.500v4"/><path d="M8.500 14.500h2M13.500 14.500h2"/>',
-  megaphone: '<path d="M4 10v4h3l8 4V6L7 10z" fill="currentColor" fill-opacity=".25"/><path d="M18 9.500c1.500 1.500 1.500 3.500 0 5"/><path d="M7 14l1.500 5"/>',
-  doc: '<path d="M6 3.500h8l4 4V20.500H6z" fill="currentColor" fill-opacity=".15"/><path d="M14 3.500v4h4M9 12h6M9 15.500h6"/>',
-  pin: '<path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z" fill="currentColor" fill-opacity=".2"/><circle cx="12" cy="10" r="2.500"/>',
-};
 const NAV = S.nav || sections.filter((x) => x.id !== "top").map((x) => ({ label: x.menu, go: x.id }));
 document.getElementById("navList").innerHTML = NAV
   .filter((n) => n.go === "top" || sections.some((x) => x.id === n.go))
-  .map((n) => `<li style="--ic:${esc(n.color || "#4f8a5b")};--bg:${esc(n.bg || "#f6f1e7")}"><a href="#${esc(n.go)}">${n.icon ? `<span class="nav-ic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${NAV_ICONS[n.icon] || ""}</svg></span>` : ""}<span class="nav-tx">${esc(n.label)}</span></a></li>`)
+  .map((n) => `<li><a href="#${esc(n.go)}">${esc(n.label)}</a></li>`)
   .join("");
+const util = document.getElementById("hdUtil");
+if (util) util.innerHTML = [
+  `<a href="#top">${icon("home", 15, 1.8)}홈</a>`,
+  S.phone ? `<a href="tel:${esc(S.phone.replace(/[^0-9]/g, ""))}">${icon("phone", 14, 1.8)}${esc(S.phone)}</a>` : "",
+  S.links && S.links.waitlist ? `<a href="${esc(S.links.waitlist)}" target="_blank" rel="noopener">입소대기 신청</a>` : "",
+].filter(Boolean).join('<i aria-hidden="true"></i>');
 
 document.title = S.fullName || S.name;
 document.querySelector('meta[name="description"]').content = S.description;
@@ -252,7 +277,7 @@ document.getElementById("footLinks").innerHTML = Object.entries(S.links)
 
 /* ---------- 움직임 ---------- */
 const header = document.getElementById("header");
-const onScroll = () => header.classList.toggle("solid", window.scrollY > 60);
+const onScroll = () => header.classList.toggle("solid", window.scrollY > 40);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
