@@ -77,7 +77,7 @@ const SITE = {
     sign: "원장 김은경 드림",
     // 자랑거리 (개원, 평가, 선정 등) — 줄을 더하거나 지워도 됩니다
     highlights: [
-      { icon: "🎉", color: "#f7a1bd", soft: "#fff0f5", big: "2025. 6", small: "광명시립 개원" },
+      { icon: "🎉", color: "#f7a1bd", soft: "#fff0f5", big: "2025. 9", small: "광명시립 개원" },
       { icon: "🏅", color: "#ffbf8a", soft: "#fff5ec", big: "평가제 통과", small: "2026년 9월" },
       { icon: "👶", color: "#8fd8b4", soft: "#edfbf4", big: "만 0 ~ 5세", small: "보육실 12개 · 정원 176명" },
       { icon: "🌙", color: "#a9b8f5", soft: "#f1f3ff", big: "야간연장보육", small: "저녁 21:30까지 운영" },
