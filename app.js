@@ -3,8 +3,8 @@
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const S = SITE;
 
-function head(icon, title, text) {
-  return `<div class="sec-head reveal"><div class="icon">${icon}</div><h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ""}</div>`;
+function head(icon, title, text, banner) {
+  return `<div class="sec-head reveal">${banner ? `<img class="sec-banner" src="${esc(banner)}" alt="The Daon HAPPY KIDS">` : `<div class="icon">${icon}</div>`}<h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ""}</div>`;
 }
 
 const sections = [];
@@ -35,7 +35,7 @@ sections.push({
 if (S.day.show) sections.push({
   id: "day", menu: S.day.title,
   html: `<section class="block" id="day"><div class="wrap">
-    ${head("🌱", S.day.title, S.day.text)}
+    ${head("🌱", S.day.title, S.day.text, S.day.banner)}
     <div class="day-photos reveal">${S.day.photos.map((p) => `<img src="${esc(p)}" alt="">`).join("")}</div>
     <div class="badges reveal">${S.day.badges.map((b) => `<span class="badge">${esc(b.icon)} ${esc(b.text)}</span>`).join("")}</div>
   </div></section>`,
@@ -60,7 +60,7 @@ if (S.about.show) sections.push({
 if (S.philosophy && S.philosophy.show) sections.push({
   id: "philosophy", menu: S.philosophy.title,
   html: `<section class="block" id="philosophy"><div class="wrap">
-    ${head("💡", S.philosophy.title)}
+    ${head("💡", S.philosophy.title, "", S.philosophy.banner)}
     <h3 class="ph-headline reveal">${esc(S.philosophy.headline)}</h3>
     <p class="quote reveal">${esc(S.philosophy.quote)}</p>
     <div class="ph-board reveal">
@@ -119,7 +119,7 @@ if (S.edu.show) sections.push({
 if (S.routine.show) sections.push({
   id: "routine", menu: "하루 일과",
   html: `<section class="block" id="routine"><div class="wrap">
-    ${head("⏰", S.routine.title)}
+    ${head("⏰", S.routine.title, "", S.routine.banner)}
     <div class="routine2">${S.routine.items.map((r, i) => {
       const c = ROUTINE_COLORS[i % ROUTINE_COLORS.length];
       return `<div class="rt reveal" style="--c:${c[0]};--c-soft:${c[1]}">

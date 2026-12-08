@@ -16,7 +16,7 @@
 const SITE = {
   /* ---------- 기본 정보 ---------- */
   name: "더헤리티지다온어린이집",                 // 어린이집 이름 (맨 위 왼쪽, 브라우저 탭 제목)
-  subName: "광명시립 · 국공립",                    // 이름 위 작은 글자 (없으면 "" 로 비워두기)
+  subName: "광명시립",                    // 이름 위 작은 글자 (없으면 "" 로 비워두기)
   logo: "images/logo-full.png",         // 로고 그림, 없으면 "" → 🌱 표시
   cursorBuddy: "images/cursor-logo.png",   // 마우스를 따라다니는 그림 (컴퓨터에서만), 끄려면 "" 로
   phone: "02-6294-7070",
@@ -37,6 +37,7 @@ const SITE = {
   day: {
     show: true,
     title: "우리의 하루",
+    banner: "images/daon-banner.jpg",   // 제목 위 큰 그림, 없으면 ""
     text: "작은 손으로 흙을 만지고, 친구와 함께 웃으며,\n자연 속에서 배우는 하루.",
     photos: ["images/day1.jpg", "images/day2.jpg"],
     badges: [
@@ -63,7 +64,7 @@ const SITE = {
     sign: "원장 김은경 드림",
     // 자랑거리 (개원, 평가, 선정 등) — 줄을 더하거나 지워도 됩니다
     highlights: [
-      { icon: "🎉", color: "#f7a1bd", soft: "#fff0f5", big: "2025. 6", small: "광명시립 국공립 개원" },
+      { icon: "🎉", color: "#f7a1bd", soft: "#fff0f5", big: "2025. 6", small: "광명시립 개원" },
       { icon: "🏅", color: "#ffbf8a", soft: "#fff5ec", big: "평가제 통과", small: "2026년 9월" },
       { icon: "👶", color: "#8fd8b4", soft: "#edfbf4", big: "만 0 ~ 5세", small: "보육실 12개 · 정원 176명" },
       { icon: "🌙", color: "#a9b8f5", soft: "#f1f3ff", big: "야간연장보육", small: "저녁 21:30까지 운영" },
@@ -74,6 +75,7 @@ const SITE = {
   philosophy: {
     show: true,
     title: "보육철학",
+    banner: "images/daon-banner.jpg",   // 제목 위 큰 그림, 없으면 ""
     headline: "인성교육을 기반으로 한\n모아맘보육재단 핵심 Program",
     quote: "단순한 지식을 넘어 스스로 생각하고 질문하여 세상을 알아가는 아이들",
     center: "작은 철학자",
@@ -160,6 +162,7 @@ const SITE = {
   routine: {
     show: true,
     title: "우리의 하루 일과",
+    banner: "images/daon-banner.jpg",   // 제목 위 큰 그림, 없으면 ""
     // icon 은 그림 글자(이모지)입니다. 칸 색깔은 순서대로 자동으로 알록달록하게 칠해집니다
     items: [
       { time: "07:30", icon: "🌅", name: "등원 및 맞이하기", text: "선생님과 반갑게 인사하며 하루를 열어요" },
