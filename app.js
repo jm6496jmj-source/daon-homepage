@@ -250,3 +250,46 @@ if (S.cursorBuddy && window.matchMedia("(hover: hover) and (pointer: fine)").mat
     requestAnimationFrame(follow);
   })();
 }
+
+/* ---------- 챗봇 (자주 묻는 질문 · 버튼형) ---------- */
+if (S.chatbot && S.chatbot.show) {
+  const C = S.chatbot;
+  const telHref = "tel:" + String(S.phone).replace(/[^0-9]/g, "");
+  const root = document.createElement("div");
+  root.className = "cb";
+  root.innerHTML = `
+    <button class="cb-fab" type="button" aria-label="챗봇 열기">${S.logo ? `<img src="${esc(S.logo)}" alt="">` : "💬"}<span>물어보세요</span></button>
+    <div class="cb-panel" role="dialog" aria-label="${esc(C.title)}">
+      <div class="cb-head"><b>💬 ${esc(C.title)}</b><button class="cb-close" type="button" aria-label="닫기">✕</button></div>
+      <div class="cb-body"></div>
+      <div class="cb-foot"><a href="${telHref}">📞 전화로 문의하기</a></div>
+    </div>`;
+  document.body.appendChild(root);
+  const body = root.querySelector(".cb-body");
+  const add = (cls, html) => { const d = document.createElement("div"); d.className = "cb-msg " + cls; d.innerHTML = html; body.appendChild(d); body.scrollTop = body.scrollHeight; return d; };
+  const menu = () => {
+    const wrap = document.createElement("div"); wrap.className = "cb-menu";
+    C.questions.forEach((it) => { const b = document.createElement("button"); b.type = "button"; b.textContent = it.q; b.addEventListener("click", () => answer(it)); wrap.appendChild(b); });
+    const other = document.createElement("a"); other.href = telHref; other.textContent = "❓ 다른 질문은 전화로 물어볼게요"; wrap.appendChild(other);
+    body.appendChild(wrap); body.scrollTop = body.scrollHeight;
+  };
+  const answer = (it) => {
+    body.querySelectorAll(".cb-menu").forEach((m) => m.remove());
+    add("me", esc(it.q));
+    const typing = add("bot", '<span class="cb-dots"><i></i><i></i><i></i></span>');
+    setTimeout(() => {
+      const links = (it.links || []).map((l, i) => l.tel ? `<a class="cb-link" href="${telHref}">📞 ${esc(l.text)}</a>`
+        : l.href ? `<a class="cb-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.text)} →</a>`
+        : `<a class="cb-link" href="${esc(l.go)}" data-go="1">${esc(l.text)} →</a>`).join("");
+      typing.innerHTML = esc(it.a).replace(/\n/g, "<br>") + (links ? `<div class="cb-links">${links}</div>` : "");
+      const more = add("bot", "더 궁금한 것이 있으세요?"); more.classList.add("cb-more");
+      menu();
+      body.scrollTo({ top: typing.offsetTop - 10, behavior: "smooth" });
+    }, 450);
+  };
+  let started = false;
+  const open = () => { root.classList.add("open"); if (!started) { started = true; add("bot", esc(C.hello).replace(/\n/g, "<br>")); menu(); } };
+  root.querySelector(".cb-fab").addEventListener("click", () => root.classList.contains("open") ? root.classList.remove("open") : open());
+  root.querySelector(".cb-close").addEventListener("click", () => root.classList.remove("open"));
+  body.addEventListener("click", (e) => { const a = e.target.closest("a[data-go]"); if (a) root.classList.remove("open"); });
+}
