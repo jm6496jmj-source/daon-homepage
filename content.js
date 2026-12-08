@@ -24,7 +24,8 @@ const SITE = {
 
   /* ---------- 맨 위 큰 사진 ---------- */
   hero: {
-    photo: "images/hero.jpg",
+    photo: "images/hero-building.jpg",
+    textPosition: "bottom",   // 글자 위치: "bottom"(사진 아래쪽) 또는 "" (가운데 왼쪽)
     title: "아이의 하루가\n행복한 추억이 되는 곳",   // \n 은 줄바꿈
     text: "오늘도 아이들은 웃고, 놀고, 배우며\n자신만의 속도로 자랍니다.",
     button1: "입학 안내",

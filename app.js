@@ -12,7 +12,7 @@ const sections = [];
 // 맨 위 큰 사진
 sections.push({
   id: "top", menu: "홈",
-  html: `<section class="hero" id="top">
+  html: `<section class="hero${S.hero.textPosition === "bottom" ? " text-bottom" : ""}" id="top">
     <div class="hero-bg" style="background-image:url('${esc(S.hero.photo)}')"></div>
     <div class="wrap">
       <h1>${esc(S.hero.title)}</h1>
