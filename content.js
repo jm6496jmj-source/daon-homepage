@@ -38,7 +38,7 @@ const SITE = {
   day: {
     show: true,
     title: "우리의 하루",
-    banner: "images/daon-banner.jpg",   // 제목 위 큰 그림, 없으면 ""
+    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
     text: "작은 손으로 흙을 만지고, 친구와 함께 웃으며,\n자연 속에서 배우는 하루.",
     photos: ["images/day1.jpg", "images/day2.jpg"],
     badges: [
@@ -76,7 +76,7 @@ const SITE = {
   philosophy: {
     show: true,
     title: "보육철학",
-    banner: "images/daon-banner.jpg",   // 제목 위 큰 그림, 없으면 ""
+    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
     headline: "인성교육을 기반으로 한\n모아맘보육재단 핵심 Program",
     quote: "단순한 지식을 넘어 스스로 생각하고 질문하여 세상을 알아가는 아이들",
     center: "작은 철학자",
@@ -163,7 +163,7 @@ const SITE = {
   routine: {
     show: true,
     title: "우리의 하루 일과",
-    banner: "images/daon-banner.jpg",   // 제목 위 큰 그림, 없으면 ""
+    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
     // icon 은 그림 글자(이모지)입니다. 칸 색깔은 순서대로 자동으로 알록달록하게 칠해집니다
     items: [
       { time: "07:30", icon: "🌅", name: "등원 및 맞이하기", text: "선생님과 반갑게 인사하며 하루를 열어요" },
