@@ -52,6 +52,7 @@ const SITE = {
   about: {
     show: true,
     title: "어린이집 소개",
+    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
     photo: "images/about.jpg",
     headline: "행복한 아이들이 있는 곳,\n여기는 더헤리티지다온어린이집입니다.",
     headlineColor: "더헤리티지다온어린이집",   // 제목에서 색을 칠할 글자
@@ -80,6 +81,7 @@ const SITE = {
     headline: "인성교육을 기반으로 한\n모아맘보육재단 핵심 Program",
     quote: "단순한 지식을 넘어 스스로 생각하고 질문하여 세상을 알아가는 아이들",
     center: "작은 철학자",
+    centerImage: "images/daon-banner.png",   // '작은 철학자' 위 그림, 없으면 "" → 로고
     // 네 칸 순서: 왼쪽 위, 오른쪽 위, 왼쪽 아래, 오른쪽 아래
     items: [
       { name: "모아배움다리", color: "#e5675a", keywords: ["자기조절", "사회정서", "도덕성"], aim: "세상을 잇는 아이들", sub: "이음교육" },
@@ -119,6 +121,7 @@ const SITE = {
   classes: {
     show: true,
     title: "반 소개",
+    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
     text: "만 0세부터 5세까지, 연령별 2개 반씩 모두 12개 반이 함께해요.",
     // 캐릭터 그림: characters: ["images/그림1.jpg", "images/그림2.jpg"], characterName: "이름", 을 넣으면 아이콘 대신 캐릭터가 나옵니다
     // 연령마다 한 묶음입니다. 반을 더하려면 { name: "...", teachers: "...", kids: "..." }, 한 줄을 복사해 붙이세요
@@ -159,6 +162,7 @@ const SITE = {
   edu: {
     show: true,
     title: "교육 이야기",
+    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
     quote: "놀이는 아이의 본능이고, 아이들은 놀이하며 배우고 자랍니다.",
     text: "영유아·놀이중심의 표준보육과정을 바탕으로, 아이의 흥미와 관심에서 출발한 놀이 속에서 자연스럽게 배움이 일어나도록 하루를 꾸립니다.",
     // photo 를 "" 로 비우면 그림 없이 아이콘만 크게 나옵니다
@@ -192,6 +196,7 @@ const SITE = {
   story: {
     show: true,
     title: "오늘의 풍경",
+    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
     // 사진을 더 넣고 싶으면 { photo: "...", text: "..." }, 한 줄을 복사해 붙이세요
     items: [
       { photo: "images/story1.jpg", text: "알록달록 구슬 꿰기 놀이" },
@@ -206,6 +211,7 @@ const SITE = {
   enroll: {
     show: true,
     title: "입학 안내",
+    banner: "images/daon-banner.png",   // 제목 위 큰 그림, 없으면 ""
     hours: [
       { name: "어린이집 운영", time: "평일 07:30 ~ 21:30" },
       { name: "기본보육", time: "09:00 ~ 16:30" },

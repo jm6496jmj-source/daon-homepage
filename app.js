@@ -44,7 +44,7 @@ if (S.day.show) sections.push({
 if (S.about.show) sections.push({
   id: "about", menu: S.about.title,
   html: `<section class="block" id="about"><div class="wrap">
-    ${head("🏡", S.about.title)}
+    ${head("🏡", S.about.title, "", S.about.banner)}
     <div class="about">
       <div class="about-photo reveal"><img src="${esc(S.about.photo)}" alt=""></div>
       <div class="reveal">
@@ -64,7 +64,7 @@ if (S.philosophy && S.philosophy.show) sections.push({
     <h3 class="ph-headline reveal">${esc(S.philosophy.headline)}</h3>
     <p class="quote reveal">${esc(S.philosophy.quote)}</p>
     <div class="ph-board reveal">
-      <div class="ph-center">${S.logo ? `<img src="${esc(S.logo)}" alt="">` : "🌱"}<b>${esc(S.philosophy.center)}</b></div>
+      <div class="ph-center">${S.philosophy.centerImage ? `<img src="${esc(S.philosophy.centerImage)}" alt="">` : S.logo ? `<img src="${esc(S.logo)}" alt="">` : "🌱"}<b>${esc(S.philosophy.center)}</b></div>
       ${S.philosophy.items.map((it) => `<div class="ph-card" style="--c:${esc(it.color)}">
         <h4>${esc(it.name)}</h4>
         <div class="ph-keys">${it.keywords.map((k) => `<span>${esc(k)}</span>`).join("")}</div>
@@ -94,7 +94,7 @@ if (S.curriculum && S.curriculum.show) sections.push({
 if (S.classes && S.classes.show) sections.push({
   id: "classes", menu: S.classes.title,
   html: `<section class="block" id="classes"><div class="wrap">
-    ${head("🧸", S.classes.title, S.classes.text)}
+    ${head("🧸", S.classes.title, S.classes.text, S.classes.banner)}
     <div class="classes">${S.classes.groups.map((g) => `<div class="cls-group reveal">
       ${g.characters && g.characters.length ? `<div class="cls-chars">${g.characters.map((c) => `<img src="${esc(c)}" alt="${esc(g.characterName || "")}">`).join("")}</div>` : ""}
       <div class="cls-head">${g.characters && g.characters.length ? "" : `<span class="cls-icon">${esc(g.icon)}</span>`}<div><b>${esc(g.age)}</b>${g.characterName ? `<span class="cls-char-name">${esc(g.characterName)}</span>` : ""}${g.text ? `<p>${esc(g.text)}</p>` : ""}</div></div>
@@ -120,7 +120,7 @@ if (S.music && S.music.show && S.music.tracks.length) sections.push({
 if (S.edu.show) sections.push({
   id: "edu", menu: S.edu.title,
   html: `<section class="block" id="edu"><div class="wrap">
-    ${head("🌳", S.edu.title)}
+    ${head("🌳", S.edu.title, "", S.edu.banner)}
     <p class="quote reveal">${esc(S.edu.quote)}</p>
     <p class="edu-text reveal">${esc(S.edu.text)}</p>
     <div class="programs">${S.edu.programs.map((p) => `<div class="prog reveal">
@@ -148,7 +148,7 @@ if (S.routine.show) sections.push({
 if (S.story.show) sections.push({
   id: "story", menu: S.story.title,
   html: `<section class="block" id="story"><div class="wrap">
-    ${head("📷", S.story.title)}
+    ${head("📷", S.story.title, "", S.story.banner)}
     <div class="stories">${S.story.items.map((it) => `<div class="story reveal" data-src="${esc(it.photo)}" data-text="${esc(it.text)}">
       <img src="${esc(it.photo)}" alt="${esc(it.text)}"><p>${esc(it.text)}</p></div>`).join("")}</div>
     ${S.story.moreLink ? `<div class="more"><a class="btn btn-main" href="${esc(S.story.moreLink)}" target="_blank" rel="noopener">${esc(S.story.moreText)} →</a></div>` : ""}
@@ -158,7 +158,7 @@ if (S.story.show) sections.push({
 if (S.enroll.show) sections.push({
   id: "enroll", menu: S.enroll.title,
   html: `<section class="block" id="enroll"><div class="wrap">
-    ${head("🎒", S.enroll.title)}
+    ${head("🎒", S.enroll.title, "", S.enroll.banner)}
     <div class="enroll">
       <div class="e-card reveal"><h4>보육 시간</h4>
         <div class="hours">${S.enroll.hours.map((h) => `<div><span>${esc(h.name)}</span><b>${esc(h.time)}</b></div>`).join("")}</div>
