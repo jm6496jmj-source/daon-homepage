@@ -186,9 +186,9 @@ if (S.location.show) {
 document.getElementById("main").innerHTML = sections.map((s) => s.html).join("");
 document.getElementById("navList").innerHTML = sections.filter((s) => s.id !== "top").map((s) => `<li><a href="#${s.id}">${esc(s.menu)}</a></li>`).join("");
 
-document.title = S.name;
+document.title = S.fullName || S.name;
 document.querySelector('meta[name="description"]').content = S.description;
-document.querySelector('meta[property="og:title"]').content = S.name;
+document.querySelector('meta[property="og:title"]').content = S.fullName || S.name;
 document.querySelector('meta[property="og:description"]').content = S.description;
 document.getElementById("brandName").textContent = S.name;
 document.getElementById("brandSub").textContent = S.subName;
