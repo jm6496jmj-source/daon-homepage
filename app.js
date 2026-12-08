@@ -48,10 +48,10 @@ if (S.about.show) sections.push({
     <div class="about">
       <div class="about-photo reveal"><img src="${esc(S.about.photo)}" alt=""></div>
       <div class="reveal">
-        <h3>${S.about.headlineColor ? esc(S.about.headline).replace(esc(S.about.headlineColor), `<span class="rainbow-text">${esc(S.about.headlineColor)}</span>`) : esc(S.about.headline)}</h3>
+        <h3>${S.about.headlineColor ? esc(S.about.headline).replace(esc(S.about.headlineColor), `<span class="name-color">${esc(S.about.headlineColor)}</span>`) : esc(S.about.headline)}</h3>
         <div class="greet-card"><p class="greet">${esc(S.about.greeting)}</p>
         <p class="sign">— ${esc(S.about.sign)}</p></div>
-        <div class="highlights">${S.about.highlights.map((h) => `<div class="hl" style="--c:${esc(h.color || "var(--main)")}">${h.icon ? `<i>${esc(h.icon)}</i>` : ""}<b>${esc(h.big)}</b><span>${esc(h.small)}</span></div>`).join("")}</div>
+        <div class="highlights">${S.about.highlights.map((h) => `<div class="hl" style="--c:${esc(h.color || "var(--main)")};--c-soft:${esc(h.soft || "#fff")}">${h.icon ? `<i>${esc(h.icon)}</i>` : ""}<b>${esc(h.big)}</b><span>${esc(h.small)}</span></div>`).join("")}</div>
       </div>
     </div>
   </div></section>`,
