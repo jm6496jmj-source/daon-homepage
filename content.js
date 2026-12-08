@@ -52,8 +52,12 @@ const SITE = {
     photo: "images/about.jpg",
     headline: "행복한 아이들이 있는 곳,\n여기는 더헤리티지다온어린이집입니다.",
     greeting:
-      "아이들은 놀이를 통해 배우고, 손으로 만지고 몸으로 느끼는 경험 속에서 스스로 생각하며 자랍니다.\n" +
-      "아이 한 명 한 명의 마음과 속도를 존중하며, 매일이 편안하고 행복한 하루가 되도록 사랑으로 함께하겠습니다.",
+      "안녕하세요. 시립 더헤리티지다온어린이집 원장 김은경입니다.\n\n" +
+      "저희 어린이집은 모아맘보육재단의 '아동중심 보육' 철학을 바탕으로, 아이 한 명 한 명이 지닌 잠재력과 흥미를 소중히 여깁니다. " +
+      "아이들은 놀이 속에서 즐겁게 배우며 스스로 생각하고 선택하는 힘, 창의적으로 표현하는 힘을 키워 갑니다.\n\n" +
+      "몸과 마음이 건강하고, 친구와 나누고 배려할 줄 아는 바른 인성의 아이로 자라도록 정성을 다하겠습니다. " +
+      "부모님과 늘 소통하고 공감하는 열린 어린이집으로, 아이와 부모님, 선생님 모두가 행복한 곳이 되겠습니다.\n\n" +
+      "아이들의 소중한 하루를 믿고 맡겨 주셔서 감사합니다.",
     sign: "원장 김은경 드림",
     // 자랑거리 (개원, 평가, 선정 등) — 줄을 더하거나 지워도 됩니다
     highlights: [
@@ -73,22 +77,22 @@ const SITE = {
     // 연령마다 한 묶음입니다. 반을 더하려면 { name: "...", teachers: "...", kids: "..." }, 한 줄을 복사해 붙이세요
     groups: [
       { age: "만 0세", icon: "🍼", text: "따뜻한 품에서 안정감을 느껴요",
-        characters: ["images/char-dajeong-boy.jpg", "images/char-dajeong-girl.jpg"], characterName: "다정이",
+        characters: ["images/char-dajeong-boy.jpg", "images/char-dajeong-girl.jpg"], characterName: "다정반",
         list: [ { name: "다정1반", teachers: "3명", kids: "9명" }, { name: "다정2반", teachers: "3명", kids: "9명" } ] },
       { age: "만 1세", icon: "🐣", text: "걸음마처럼 한 걸음씩 세상을 만나요",
-        characters: ["images/char-yeppeun-boy.jpg", "images/char-yeppeun-girl.jpg"], characterName: "예쁜이",
+        characters: ["images/char-yeppeun-boy.jpg", "images/char-yeppeun-girl.jpg"], characterName: "예쁜반",
         list: [ { name: "예쁜1반", teachers: "2명", kids: "10명" }, { name: "예쁜2반", teachers: "2명", kids: "10명" } ] },
       { age: "만 2세", icon: "🌱", text: "궁금한 것이 많아지고 스스로 해봐요",
-        characters: ["images/char-seulgi-boy.jpg", "images/char-seulgi-girl.jpg"], characterName: "슬기",
+        characters: ["images/char-seulgi-boy.jpg", "images/char-seulgi-girl.jpg"], characterName: "슬기반",
         list: [ { name: "슬기1반", teachers: "2명", kids: "14명" }, { name: "슬기2반", teachers: "2명", kids: "14명" } ] },
       { age: "만 3세", icon: "🌼", text: "상상하고 표현하며 친구와 어울려요",
-        characters: ["images/char-changui-boy.jpg", "images/char-changui-girl.jpg"], characterName: "창의",
+        characters: ["images/char-changui-boy.jpg", "images/char-changui-girl.jpg"], characterName: "창의반",
         list: [ { name: "창의1반", teachers: "1명", kids: "15명" }, { name: "창의2반", teachers: "1명", kids: "15명" } ] },
       { age: "만 4세", icon: "🌳", text: "약속을 지키고 서로 배려해요",
-        characters: ["images/char-bareun-boy.jpg", "images/char-bareun-girl.jpg"], characterName: "바른이",
+        characters: ["images/char-bareun-boy.jpg", "images/char-bareun-girl.jpg"], characterName: "바른반",
         list: [ { name: "바른1반", teachers: "1명", kids: "20명" }, { name: "바른2반", teachers: "1명", kids: "20명" } ] },
       { age: "만 5세", icon: "⭐", text: "생각을 나누고 초등학교를 준비해요",
-        characters: ["images/char-jihye-boy.jpg", "images/char-jihye-girl.jpg"], characterName: "지혜",
+        characters: ["images/char-jihye-boy.jpg", "images/char-jihye-girl.jpg"], characterName: "지혜반",
         list: [ { name: "지혜1반", teachers: "1명", kids: "20명" }, { name: "지혜2반", teachers: "1명", kids: "20명" } ] },
     ],
   },
@@ -112,15 +116,16 @@ const SITE = {
   routine: {
     show: true,
     title: "우리의 하루 일과",
+    // icon 은 그림 글자(이모지)입니다. 칸 색깔은 순서대로 자동으로 알록달록하게 칠해집니다
     items: [
-      { time: "07:30", name: "등원 및 맞이하기", text: "선생님과 반갑게 인사하며 하루를 열어요" },
-      { time: "09:00", name: "오전 간식", text: "손을 씻고 바르게 앉아 간식을 먹어요" },
-      { time: "09:30", name: "자유놀이 · 실외활동", text: "흥미에 따라 마음껏 놀고 바깥에서 뛰놀아요" },
-      { time: "11:40", name: "점심식사 · 이닦기", text: "골고루 먹고 스스로 이를 닦아요" },
-      { time: "12:30", name: "휴식 · 낮잠", text: "편안하게 몸과 마음을 쉬어요" },
-      { time: "15:00", name: "오후 간식 · 자유놀이", text: "간식을 먹고 좋아하는 놀이를 이어가요" },
-      { time: "16:00", name: "귀가 · 연장보육", text: "기본보육 귀가, 연장보육반은 19:30까지 함께해요" },
-      { time: "19:30", name: "야간연장보육", text: "늦게 오시는 가정을 위해 21:30까지 따뜻하게 돌봐요" },
+      { time: "07:30", icon: "🌅", name: "등원 및 맞이하기", text: "선생님과 반갑게 인사하며 하루를 열어요" },
+      { time: "09:00", icon: "🍎", name: "오전 간식", text: "손을 씻고 바르게 앉아 간식을 먹어요" },
+      { time: "09:30", icon: "🧸", name: "자유놀이 · 실외활동", text: "흥미에 따라 마음껏 놀고 바깥에서 뛰놀아요" },
+      { time: "11:40", icon: "🍚", name: "점심식사 · 이닦기", text: "골고루 먹고 스스로 이를 닦아요" },
+      { time: "12:30", icon: "😴", name: "휴식 · 낮잠", text: "편안하게 몸과 마음을 쉬어요" },
+      { time: "15:00", icon: "🍪", name: "오후 간식 · 자유놀이", text: "간식을 먹고 좋아하는 놀이를 이어가요" },
+      { time: "16:00", icon: "🏠", name: "귀가 · 연장보육", text: "기본보육 귀가, 연장보육반은 19:30까지 함께해요" },
+      { time: "19:30", icon: "🌙", name: "야간연장보육", text: "늦게 오시는 가정을 위해 21:30까지 따뜻하게 돌봐요" },
     ],
   },
 

@@ -145,6 +145,17 @@ section.block:nth-of-type(even) .r-dot { border-color: var(--bg-alt); }
 .r-body b { font-size: 17.5px; }
 .r-body p { font-size: 15px; color: var(--text-soft); }
 
+/* 하루 일과 — 알록달록 카드 */
+.routine2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.rt { position: relative; background: var(--c-soft); border: 2px solid var(--c); border-radius: 26px; padding: 18px 18px 22px; text-align: center; box-shadow: 0 6px 0 var(--c); transition: transform .2s; }
+.rt:hover { transform: translateY(-4px); }
+.rt-top { display: flex; justify-content: space-between; align-items: center; }
+.rt-num { width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--c); font-family: "Jua", sans-serif; font-size: 17px; display: grid; place-items: center; border: 2px solid var(--c); }
+.rt-time { background: var(--c); color: #fff; font-family: "Jua", sans-serif; font-size: 24px; padding: 4px 16px; border-radius: 99px; letter-spacing: .5px; }
+.rt-icon { font-size: 58px; line-height: 1; margin: 16px 0 10px; }
+.rt-name { display: block; font-family: "Jua", sans-serif; font-weight: 400; font-size: 21px; color: var(--c); }
+.rt p { margin-top: 6px; font-size: 15px; color: var(--text); line-height: 1.55; }
+
 /* 오늘의 풍경 */
 .stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
 .story { background: var(--card); border-radius: 24px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.06); cursor: zoom-in; }
@@ -190,7 +201,7 @@ footer b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; co
 .f-links a:hover { background: #4a443d; }
 .copy { margin-top: 10px; opacity: .6; font-size: 13px; }
 
-@media (max-width: 1080px) and (min-width: 861px) { .classes { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1080px) and (min-width: 861px) { .classes { grid-template-columns: repeat(2, 1fr); } .routine2 { grid-template-columns: repeat(3, 1fr); } }
 
 /* 메뉴가 많아 한 줄에 안 들어가는 화면에서는 ☰ 단추로 */
 @media (max-width: 1220px) {
@@ -215,6 +226,13 @@ footer b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; co
   .day-photos img:nth-child(2) { margin-top: 30px; height: 190px; }
   .about, .enroll, .loc { grid-template-columns: 1fr; gap: 36px; }
   .classes { grid-template-columns: 1fr; gap: 16px; }
+  .routine2 { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .rt { padding: 14px 12px 18px; }
+  .rt-time { font-size: 19px; padding: 3px 12px; }
+  .rt-num { width: 24px; height: 24px; font-size: 14px; }
+  .rt-icon { font-size: 44px; margin: 12px 0 8px; }
+  .rt-name { font-size: 18px; }
+  .rt p { font-size: 14px; }
   .about-photo img { height: 360px; }
   .about-photo::before { inset: 14px -10px -14px 10px; }
   .routine::before { left: 74px; }

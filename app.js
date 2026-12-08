@@ -9,6 +9,12 @@ function head(icon, title, text) {
 
 const sections = [];
 
+// 하루 일과 칸 색깔 (진한 색, 연한 바탕) — 반 캐릭터 색과 맞춤
+const ROUTINE_COLORS = [
+  ["#f06595", "#ffe3ec"], ["#fd7e14", "#fff0e0"], ["#e09f00", "#fff8d6"], ["#40c057", "#e6f8e9"],
+  ["#15aabf", "#e0f7fa"], ["#339af0", "#e3f0ff"], ["#9775fa", "#f0ebff"], ["#4c5fd5", "#e5e8fb"],
+];
+
 // 맨 위 큰 사진
 sections.push({
   id: "top", menu: "홈",
@@ -80,10 +86,14 @@ if (S.routine.show) sections.push({
   id: "routine", menu: "하루 일과",
   html: `<section class="block" id="routine"><div class="wrap">
     ${head("⏰", S.routine.title)}
-    <div class="routine">${S.routine.items.map((r) => `<div class="r-item reveal">
-      <div class="r-time">${esc(r.time)}</div><div class="r-dot"></div>
-      <div class="r-body"><b>${esc(r.name)}</b><p>${esc(r.text)}</p></div>
-    </div>`).join("")}</div>
+    <div class="routine2">${S.routine.items.map((r, i) => {
+      const c = ROUTINE_COLORS[i % ROUTINE_COLORS.length];
+      return `<div class="rt reveal" style="--c:${c[0]};--c-soft:${c[1]}">
+        <div class="rt-top"><span class="rt-num">${i + 1}</span><span class="rt-time">${esc(r.time)}</span></div>
+        <div class="rt-icon">${esc(r.icon || "⏰")}</div>
+        <b class="rt-name">${esc(r.name)}</b><p>${esc(r.text)}</p>
+      </div>`;
+    }).join("")}</div>
   </div></section>`,
 });
 
