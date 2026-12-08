@@ -59,19 +59,38 @@ if (S.about.show) sections.push({
 
 if (S.philosophy && S.philosophy.show) sections.push({
   id: "philosophy", menu: S.philosophy.title,
-  html: `<section class="block" id="philosophy"><div class="wrap">
-    ${head("💡", S.philosophy.title, "", S.philosophy.banner)}
-    <h3 class="ph-headline reveal">${esc(S.philosophy.headline)}</h3>
-    <p class="quote reveal">${esc(S.philosophy.quote)}</p>
-    <div class="ph-board reveal">
-      <div class="ph-center">${S.philosophy.centerImage ? `<img src="${esc(S.philosophy.centerImage)}" alt="">` : S.logo ? `<img src="${esc(S.logo)}" alt="">` : "🌱"}<b>${esc(S.philosophy.center)}</b></div>
-      ${S.philosophy.items.map((it) => `<div class="ph-card" style="--c:${esc(it.color)}">
-        <h4>${esc(it.name)}</h4>
-        <div class="ph-keys">${it.keywords.map((k) => `<span>${esc(k)}</span>`).join("")}</div>
-        <div class="ph-aim"><b>${esc(it.aim)}</b><small>${esc(it.sub)}</small></div>
-      </div>`).join("")}
+  html: (() => {
+    const ph = S.philosophy, lines = String(ph.headline).split("\n");
+    const flowers = [["🌼", 4, 20, 46], ["🌷", 11, 6, 40], ["🌸", 19, 24, 38], ["🌼", 33, 8, 34], ["🌷", 46, 16, 36], ["🌸", 60, 6, 40], ["🌼", 72, 22, 36], ["🌷", 83, 8, 42], ["🌸", 91, 24, 46], ["🌼", 97, 6, 34]];
+    return `<section class="block ph-pastel" id="philosophy">
+    <i class="ph-cloud c1"></i><i class="ph-cloud c2"></i><i class="ph-cloud c3"></i><i class="ph-rainbow"></i>
+    <span class="ph-leaf l1" aria-hidden="true">🌿</span><span class="ph-leaf l2" aria-hidden="true">🍃</span>
+    <div class="wrap">
+      <div class="ph-title reveal">
+        ${ph.banner ? `<img class="ph-title-logo" src="${esc(ph.banner)}" alt="The Daon HAPPY KIDS">` : ""}
+        <div class="ph-badge"><span>🌿</span><h2>${esc(ph.title)}</h2><span class="flip">🌿</span></div>
+      </div>
+      <div class="ph-top reveal">
+        ${ph.kids && ph.kids[0] ? `<img class="ph-kid" src="${esc(ph.kids[0])}" alt="">` : "<i></i>"}
+        <div class="ph-head">
+          <h3 class="ph-headline">${lines.map((l, k) => (k === lines.length - 1 ? `<span class="hl">${esc(l)}</span>` : esc(l))).join("<br>")}</h3>
+          <p class="ph-quote">♡ ${esc(ph.quote)} ♡</p>
+        </div>
+        ${ph.kids && ph.kids[1] ? `<img class="ph-kid" src="${esc(ph.kids[1])}" alt="">` : "<i></i>"}
+      </div>
+      <div class="ph-board reveal">
+        <div class="ph-center"><span class="sp" aria-hidden="true">✨</span>${ph.centerImage ? `<img src="${esc(ph.centerImage)}" alt="">` : S.logo ? `<img src="${esc(S.logo)}" alt="">` : "🌱"}<b>${esc(ph.center)}</b></div>
+        ${ph.items.map((it, ix) => `<div class="ph-card ${ix % 2 ? "r" : "l"}${it.rainbow ? " rainbow" : ""}" style="--c:${esc(it.color)};--b1:${esc((it.bg || ["#fff", "#fff"])[0])};--b2:${esc((it.bg || ["#fff", "#fff"])[1])};--edge:${esc(it.edge || "#e5dccb")}">
+          <h4>${esc(it.name)}</h4>
+          <div class="ph-keys">${it.keywords.map((k, n) => `<span>${it.kicons && it.kicons[n] ? `<em>${esc(it.kicons[n])}</em>` : ""}${esc(k)}</span>`).join("")}</div>
+          <div class="ph-aim"><b>${esc(it.aim)}</b><small>${esc(it.sub)}</small></div>
+          ${it.deco ? `<span class="ph-deco" aria-hidden="true">${esc(it.deco)}</span>` : ""}
+        </div>`).join("")}
+      </div>
     </div>
-  </div></section>`,
+    <div class="ph-grass" aria-hidden="true">${flowers.map((f) => `<span style="left:${f[1]}%;bottom:${f[2]}px;font-size:${f[3]}px">${f[0]}</span>`).join("")}</div>
+  </section>`;
+  })(),
 });
 
 if (S.curriculum && S.curriculum.show) sections.push({
@@ -211,7 +230,7 @@ const NAV_ICONS = {
 const NAV = S.nav || sections.filter((x) => x.id !== "top").map((x) => ({ label: x.menu, go: x.id }));
 document.getElementById("navList").innerHTML = NAV
   .filter((n) => n.go === "top" || sections.some((x) => x.id === n.go))
-  .map((n) => `<li><a href="#${esc(n.go)}">${n.icon ? `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:${esc(n.color || "var(--main)")}">${NAV_ICONS[n.icon] || ""}</svg>` : ""}<span>${esc(n.label)}</span></a></li>`)
+  .map((n) => `<li style="--ic:${esc(n.color || "#4f8a5b")};--bg:${esc(n.bg || "#f6f1e7")}"><a href="#${esc(n.go)}">${n.icon ? `<span class="nav-ic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${NAV_ICONS[n.icon] || ""}</svg></span>` : ""}<span class="nav-tx">${esc(n.label)}</span></a></li>`)
   .join("");
 
 document.title = S.fullName || S.name;

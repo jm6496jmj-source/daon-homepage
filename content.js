@@ -21,14 +21,14 @@ const SITE = {
   logo: "images/logo-full.png",         // 로고 그림, 없으면 "" → 🌱 표시
   /* 맨 위 메뉴 (왼쪽부터 순서대로). go 는 아래 칸의 이름이에요. 없는 칸은 자동으로 빠집니다 */
   nav: [
-    { label: "홈", icon: "home", color: "#9b6cf0", go: "top" },
-    { label: "어린이집소개", icon: "sprout", color: "#4fae5a", go: "about" },
-    { label: "보육과정", icon: "heart", color: "#f2b705", go: "curriculum" },
-    { label: "우리반이야기", icon: "camera", color: "#b07af0", go: "classes" },
-    { label: "행사앨범", icon: "calendar", color: "#f06595", go: "story" },
-    { label: "공지사항", icon: "megaphone", color: "#f59f00", go: "notice" },   // 공지사항 칸을 만들면 자동으로 나타나요
-    { label: "입소안내", icon: "doc", color: "#d4a62a", go: "enroll" },
-    { label: "오시는길", icon: "pin", color: "#f08c3a", go: "location" },
+    { label: "홈", bg: "#efe6ff", icon: "home", color: "#9b6cf0", go: "top" },
+    { label: "어린이집소개", bg: "#e2f5e2", icon: "sprout", color: "#4fae5a", go: "about" },
+    { label: "보육과정", bg: "#fff3c4", icon: "heart", color: "#f2b705", go: "curriculum" },
+    { label: "우리반이야기", bg: "#f3e7ff", icon: "camera", color: "#b07af0", go: "classes" },
+    { label: "행사앨범", bg: "#ffe3ee", icon: "calendar", color: "#f06595", go: "story" },
+    { label: "공지사항", bg: "#ffeccc", icon: "megaphone", color: "#f59f00", go: "notice" },   // 공지사항 칸을 만들면 자동으로 나타나요
+    { label: "입소안내", bg: "#fff1c9", icon: "doc", color: "#d4a62a", go: "enroll" },
+    { label: "오시는길", bg: "#ffe6d2", icon: "pin", color: "#f08c3a", go: "location" },
   ],
   cursorBuddy: "images/cursor-logo.png",   // 마우스를 따라다니는 그림 (컴퓨터에서만), 끄려면 "" 로
   phone: "02-6294-7070",
@@ -93,12 +93,14 @@ const SITE = {
     quote: "단순한 지식을 넘어 스스로 생각하고 질문하여 세상을 알아가는 아이들",
     center: "작은 철학자",
     centerImage: "images/daon-banner.png",   // '작은 철학자' 위 그림, 없으면 "" → 로고
+    kids: ["images/char-yeppeun-girl-cut.png", "images/char-bareun-boy-cut.png"],   // 제목 양옆 캐릭터(왼쪽, 오른쪽), 없으면 []
     // 네 칸 순서: 왼쪽 위, 오른쪽 위, 왼쪽 아래, 오른쪽 아래
+    // color 글자색 · bg 카드 바탕(위, 아래) · edge 카드 아래 테두리 · kicons 핵심 단어 앞 그림 · deco 카드 구석 큰 그림
     items: [
-      { name: "모아배움다리", color: "#e5675a", keywords: ["자기조절", "사회정서", "도덕성"], aim: "세상을 잇는 아이들", sub: "이음교육" },
-      { name: "모아돋움다리", color: "#4f9e9e", keywords: ["신뢰감"], aim: "작은 세상을 경험하는 아이", sub: "기질(적응)" },
-      { name: "STEAM", color: "#e8ad1c", keywords: ["창의", "배려", "소통", "협업"], aim: "질문하는 아이들", sub: "팅커링(탐색) · 메이킹(문제 해결)" },
-      { name: "모아한울", color: "#5e9a5e", keywords: ["자기존중", "타자존중", "공동체 의식"], aim: "가치를 아는 아이들", sub: "한울향 · 한울숲 · 한울타리" },
+      { name: "모아배움다리", color: "#e0457b", bg: ["#ffe9f0", "#ffd2e2"], edge: "#f3b4cb", keywords: ["자기조절", "사회정서", "도덕성"], kicons: ["❤️", "🧑‍🤝‍🧑", "🌱"], deco: "📚", aim: "세상을 잇는 아이들", sub: "이음교육" },
+      { name: "모아돋움다리", color: "#1d8a8c", bg: ["#dcf6f3", "#c4ebe7"], edge: "#a3d9d4", keywords: ["신뢰감"], kicons: ["🛡️"], deco: "🏠", aim: "작은 세상을 경험하는 아이", sub: "기질(적응)" },
+      { name: "STEAM", rainbow: true, color: "#f0527a", bg: ["#fff5cc", "#ffeaa6"], edge: "#f0d37a", keywords: ["창의", "배려", "소통", "협업"], kicons: ["💡", "⚙️", "💬", "🧩"], deco: "🔍", aim: "질문하는 아이들", sub: "팅커링(탐색) · 메이킹(문제 해결)" },
+      { name: "모아한울", color: "#6b3fb8", bg: ["#ece2fc", "#dccdf6"], edge: "#c3b0ec", keywords: ["자기존중", "타자존중", "공동체 의식"], kicons: ["💗", "⭐", "👥"], deco: "🌱", aim: "가치를 아는 아이들", sub: "한울향 · 한울숲 · 한울타리" },
     ],
   },
 
